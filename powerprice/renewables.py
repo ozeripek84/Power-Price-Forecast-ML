@@ -10,7 +10,8 @@ import lightgbm as lgb
 import numpy as np
 import pandas as pd
 
-from .config import PLACES, WEATHER_START
+from .config import OWN_FORECAST, PLACES, WEATHER_START
+from .data import load
 from .gate import published_at
 
 WARM_UP_DAYS = 60
@@ -68,5 +69,10 @@ def own_forecast(tables: dict[str, pd.DataFrame], kind: str) -> pd.DataFrame:
     return out
 
 
-def add_own_forecasts(tables: dict[str, pd.DataFrame]) -> dict[str, pd.DataFrame]:
-    return tables | {f"{k}_own_de": own_forecast(tables, k) for k in ("wind", "solar")}
+def rebuild() -> None:
+    """Write the forecast to the repository, one row per hour in whole megawatts."""
+    tables = load(weather=True)
+    out = pd.DataFrame({f"{k}_own_de": own_forecast(tables, k).stack() for k in ("wind", "solar")})
+    out.index.names = ["day", "hour"]
+    OWN_FORECAST.parent.mkdir(exist_ok=True)
+    out.dropna().round().astype("int32").to_parquet(OWN_FORECAST, compression="zstd")
