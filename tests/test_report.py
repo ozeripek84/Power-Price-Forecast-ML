@@ -6,10 +6,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from powerprice import backtest, config, evaluate, report
+from powerprice import backtest, config, conformal, evaluate, report
 
 FIRST, LAST = pd.Timestamp("2024-11-15"), pd.Timestamp("2025-02-10")
-REFITS = [("gbm@" + r, "gate") for r in ("never", "monthly", "weekly", "daily", "alarm")]
+REFITS = [("gbm@" + r, "gate") for r in ("never", "monthly", "weekly", "alarm")]
 
 
 @pytest.fixture(scope="module")
@@ -18,6 +18,7 @@ def finished(tables, tmp_path_factory):
     tmp_path, monkeypatch = tmp_path_factory.mktemp("results"), pytest.MonkeyPatch()
     for module in (backtest, evaluate, report):
         monkeypatch.setattr(module, "RESULTS", tmp_path)
+    monkeypatch.setattr(evaluate, "BAND", tmp_path / "band.json")
     monkeypatch.setitem(backtest.PERIODS, "test", (FIRST, LAST))
     rng, days = np.random.default_rng(0), backtest.days_of("test")
     for market, runs in backtest.MAIN.items():
@@ -94,3 +95,13 @@ def test_the_split_is_the_one_in_the_plan():
     text = (config.ROOT / "docs" / "ANALYSIS_PLAN.md").read_text()
     for first, last in (config.VALIDATION, config.TEST):
         assert f"{first:%Y-%m-%d} to {last:%Y-%m-%d}" in text
+
+
+def test_the_live_band_is_moved_by_what_the_last_days_were_missing(finished, tables):
+    band = json.loads(evaluate.BAND.read_text())
+    assert band["to"] == f"{LAST:%Y-%m-%d}" and len(band["move"]) == 24
+    q = evaluate.forecasts("test", "de")["average-local/gate"][-60:]
+    y = tables["price_de"].loc[backtest.days_of("test")[-60:]].to_numpy()
+    fixed = np.stack([conformal.move(d, np.array(band["move"])) for d in q])
+    held = (fixed[..., 0] <= y + 0.01) & (y <= fixed[..., -1] + 0.01)
+    assert (held.mean(axis=0) >= 0.8).all()

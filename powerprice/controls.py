@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import json
 
 import numpy as np
@@ -70,6 +71,15 @@ def gbm_controls(tables) -> dict:
     out["price_of_the_day_itself"] = _mae(tables, _median(tables, rows=leaky))
     out |= random_split(tables, rows)
     return out
+
+
+def quality(tables) -> float:
+    """For CI: one training, four weeks of October 2025 (a validation month), against last week's price."""
+    days = pd.date_range("2025-10-01", periods=28)
+    q = models.gbm(Panel(tables), MARKET, "gate", days, dataclasses.replace(_settings(), refit_days=28))
+    y = tables[f"price_{MARKET}"]
+    base = np.abs(y - y.shift(7)).loc[days].to_numpy().mean()
+    return mae(q, y.loc[days].to_numpy()) / float(base)
 
 
 def random_split(tables, rows) -> dict:

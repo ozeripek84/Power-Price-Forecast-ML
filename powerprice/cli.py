@@ -26,6 +26,8 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("period", choices=["validation", "test", "crisis"])
     s = sub.add_parser("report", help="rebuild README and model card from the result files")
     s.add_argument("--check", action="store_true", help="change nothing; exit 1 if a number differs")
+    s = sub.add_parser("quality", help="train on the data as downloaded; exit 1 if the error is too high")
+    s.add_argument("--ceiling", type=float, required=True, help="error as a share of last week's-price error")
     s = sub.add_parser("tomorrow", help="forecast tomorrow's German prices, hour by hour")
     s.add_argument("--no-refresh", action="store_true", help="use the data that is already on disk")
     sub.add_parser("web-model", help="train the small model that runs in a browser")
@@ -61,6 +63,10 @@ def main(argv: list[str] | None = None) -> None:
         print(json.dumps(backtest.run(data.load(), a.period, a.market, a.model, a.info)))
     elif a.command == "evaluate":
         evaluate.evaluate(data.load(), a.period)
+    elif a.command == "quality":
+        got = controls.quality(data.load())
+        print(f"error is {got:.3f} of the error of last week's price; the ceiling is {a.ceiling}")
+        raise SystemExit(int(got > a.ceiling))
     elif a.command == "tomorrow":
         print(live.tomorrow(refresh=not a.no_refresh).to_string(index=False))
     elif a.command == "web-model":

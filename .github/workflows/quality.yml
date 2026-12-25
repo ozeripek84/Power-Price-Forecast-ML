@@ -1,0 +1,26 @@
+# Downloads the data, trains the trees and turns red if they got worse than the ceiling.
+name: quality
+on:
+  push:
+    paths: ["powerprice/**", "results/settings.json", "pyproject.toml", "uv.lock", ".github/workflows/quality.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen
+      - run: uv run powerprice download
+      - run: uv run powerprice quality --ceiling 0.30
+      - name: The gate can turn red
+        run: if uv run powerprice quality --ceiling 0.10; then exit 1; fi
+      - name: The service answers, and refuses an impossible day
+        run: |
+          uv run powerprice serve & sleep 10
+          day='{"day":"2026-05-10","wind":35,"solar":14,"load":44,"price_yesterday":70,"price_week":70}'
+          curl -sf http://127.0.0.1:8000/forecast -H "content-type: application/json" -d "$day" | head -c 400
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/forecast -H "content-type: application/json" -d "${day/:35/:-5}")" = 422

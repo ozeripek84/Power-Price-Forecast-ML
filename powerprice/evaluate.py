@@ -10,8 +10,8 @@ import pandas as pd
 
 from . import battery, metrics
 from .backtest import PERIODS, WARM_UP, days_of, path_of, read
-from .config import MARKETS, RESULTS
-from .conformal import widen
+from .config import BAND, MARKETS, RESULTS
+from .conformal import WINDOW, missing, widen
 from .features import exogenous
 from .gate import Panel
 from .models import TRAIN_START
@@ -32,6 +32,7 @@ COMPARISONS = {
 AVERAGES = {
     "average-2": ["gbm", "chronos3-small"],
     "average-3": ["lear", "gbm", "chronos3-small"],
+    "average-local": ["lear", "gbm"],  # what `powerprice tomorrow` uses; added before the test was scored
 }
 
 
@@ -168,5 +169,17 @@ def evaluate(tables, period: str) -> dict:
             for m in MARKETS
         }
         (RESULTS / "costs.json").write_text(json.dumps(costs, indent=1) + "\n")
+        # the correction that `powerprice tomorrow` puts on its band, from the last days of the test
+        days = days_of(period)[-WINDOW:]
+        q, y = (
+            forecasts(period, "de")["average-local/gate"][-WINDOW:],
+            tables["price_de"].loc[days].to_numpy(),
+        )
+        band = {
+            "from": f"{days[0]:%Y-%m-%d}",
+            "to": f"{days[-1]:%Y-%m-%d}",
+            "move": missing(q, y).round(2).tolist(),
+        }
+        BAND.write_text(json.dumps(band) + "\n")
     (RESULTS / f"{period}.json").write_text(json.dumps(result, indent=1) + "\n")
     return result

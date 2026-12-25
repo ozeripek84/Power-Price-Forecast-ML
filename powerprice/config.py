@@ -9,6 +9,7 @@ DATA = ROOT / "data"
 RESULTS = ROOT / "results"
 MODELS = ROOT / "models"
 OWN_FORECAST = RESULTS / "own_forecast_de.parquet"
+BAND = MODELS / "band_de.json"  # how far the band of `powerprice tomorrow` is moved
 TZ = "Europe/Berlin"  # the same clock as Brussels, and the clock of the auction
 
 HISTORY_START = pd.Timestamp("2019-01-01")

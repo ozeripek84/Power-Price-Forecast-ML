@@ -29,6 +29,7 @@ NAMES = {
     "chronos3-mini/gate": "Chronos-3 mini",
     "chronos2/none": "Chronos-2, prices only",
     "chronos2/gate": "Chronos-2",
+    "average-local/gate": "Mean of LEAR and trees",
     "average-2/gate": "Mean of trees and Chronos-3",
     "average-3/gate": "Mean of LEAR, trees and Chronos-3",
 }

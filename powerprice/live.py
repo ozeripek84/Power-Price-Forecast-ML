@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+import json
+
 import numpy as np
 import pandas as pd
 
 from . import data, models, renewables
 from .backtest import settings
-from .config import QUANTILES, TZ
+from .config import BAND, QUANTILES, TZ
+from .conformal import move
 from .features import exogenous
 from .gate import Panel
 
@@ -29,7 +32,10 @@ def tomorrow(refresh: bool = True, day: pd.Timestamp | None = None) -> pd.DataFr
         ),
         models.gbm(panel, "de", "gate", days, models.GbmSettings(**chosen.get("gbm", {}))),
     ]
-    out = pd.DataFrame(np.mean(parts, axis=0)[0], columns=[f"q{round(100 * q)}" for q in QUANTILES])
+    q = np.mean(parts, axis=0)[0]
+    if BAND.exists():
+        q = move(q, np.array(json.loads(BAND.read_text())["move"]))
+    out = pd.DataFrame(q, columns=[f"q{round(100 * q)}" for q in QUANTILES])
     out.insert(0, "hour", range(24))
     out.insert(0, "day", f"{day:%Y-%m-%d}")
     return out.round(2)
