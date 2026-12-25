@@ -134,8 +134,8 @@ def table_hard(r: dict, market: str) -> str:
     for name, h in r["test"][market]["hard"].items():
         if h["share"]:
             row = [name[0].upper() + name[1:], pct(h["share"], 1)] + [f"{h[k]:.1f}" for k in keys]
-            best = min(range(2, len(row)), key=lambda i: float(row[i]))
-            row[best] = f"**{row[best]}**"
+            best = min(row[2:], key=float)
+            row[2:] = [f"**{v}**" if v == best else v for v in row[2:]]
             rows.append(row)
     return grid(["Hours", "Share"] + [NAMES[k] for k in keys], rows)
 
@@ -178,7 +178,7 @@ def table_controls(r: dict) -> str:
         [
             "Measured wind and sun of the day itself",
             g["actual_generation"],
-            "must look too good; the gate refuses it",
+            f"the gate refuses it; it helps less than the 18:00 forecast ({g['evening']:.2f})",
         ],
         ["The price itself as an input", g["price_of_the_day_itself"], "must look absurdly good"],
         ["Test hours drawn at random", g["random_hours"], "how much a careless split flatters"],
@@ -225,7 +225,7 @@ def table_refit(r: dict) -> str:
         ("gbm@never/gate", "Never"),
         ("gbm@monthly/gate", "Every 28 days"),
         ("gbm@weekly/gate", "Every 7 days"),
-        ("gbm@daily/gate", "Every day"),
+        ("gbm/gate", "Every day (chosen)"),
         ("gbm@alarm/gate", "Only when the alarm rings"),
     ):
         cells = [label]

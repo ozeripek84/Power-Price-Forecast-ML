@@ -37,6 +37,13 @@ MAIN = {
     ],
 }  # fmt: skip
 MAIN["be"] = MAIN["de"] + [(m, "evening_both") for m in ("lear", "gbm", "chronos3-small", "chronos2")]
+# the retraining rules; "daily" is what was chosen, so gbm/gate stands for it
+RULES = [(f"gbm@{rule}", "gate") for rule in ("never", "monthly", "weekly", "alarm")]
+# 2022, Germany only: the Belgian load forecast starts in 2024 and there are no own wind and solar forecasts
+STRESS = [
+    ("naive", "none"), ("lear", "prices"), ("gbm", "prices"),
+    ("chronos3-small", "none"), ("chronos3-small", "prices"), ("chronos2", "none"),
+]  # fmt: skip
 
 
 def settings() -> dict:

@@ -39,8 +39,11 @@ jobs:
         run: |
           touch /tmp/start
           IFS=';' read -ra steps <<< "$COMMAND"
-          for s in "${steps[@]}"; do echo "== $s"; uv run powerprice $s; done
-          mkdir -p out && find results -type f -newer /tmp/start | cpio -pdm out
+          mkdir -p out
+          for s in "${steps[@]}"; do
+            echo "== $s"; uv run powerprice $s
+            find results -type f -newer /tmp/start | cpio -pdmu out  # after every step: a later failure loses nothing
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
