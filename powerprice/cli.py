@@ -14,15 +14,19 @@ def main(argv: list[str] | None = None) -> None:
     sub.add_parser("own-forecast", help="rebuild our own German wind and solar forecast from the weather")
     s = sub.add_parser("tune", help="choose settings on the validation period")
     s.add_argument("model")
+    s = sub.add_parser("controls", help="negative controls on the validation period")
+    s.add_argument("model")
     sub.add_parser("freeze", help="write the chosen settings; opens the test period")
     s = sub.add_parser("backtest", help="forecast a whole period with one model")
     s.add_argument("period", choices=["validation", "test", "crisis"])
     s.add_argument("market", choices=["de", "be"])
     s.add_argument("model")
     s.add_argument("info")
+    s = sub.add_parser("evaluate", help="scores, tests, hard days, battery and drift of a finished period")
+    s.add_argument("period", choices=["validation", "test", "crisis"])
     a = p.parse_args(argv)
 
-    from . import backtest, data, renewables, tune
+    from . import backtest, controls, data, evaluate, renewables, tune
 
     if a.command == "download":
         data.download_market()
@@ -32,10 +36,14 @@ def main(argv: list[str] | None = None) -> None:
         renewables.rebuild()
     elif a.command == "tune":
         tune.tune(data.load(), a.model)
+    elif a.command == "controls":
+        controls.run(data.load(), a.model)
     elif a.command == "freeze":
         tune.freeze()
     elif a.command == "backtest":
         print(json.dumps(backtest.run(data.load(), a.period, a.market, a.model, a.info)))
+    elif a.command == "evaluate":
+        evaluate.evaluate(data.load(), a.period)
 
 
 if __name__ == "__main__":

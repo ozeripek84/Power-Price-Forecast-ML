@@ -27,18 +27,31 @@ def power_curve(speed: np.ndarray) -> np.ndarray:
 
 
 def _weather_rows(tables: dict[str, pd.DataFrame], kind: str) -> pd.DataFrame:
+    """One row per hour: every German place, the hours next to it, and the mean over all places."""
     places = [p[0] for p in PLACES if p[0].startswith("de_")]
+    if kind == "wind":
+        main = {f"curve_{p}": power_curve(tables[f"wind_{p}"].to_numpy()) for p in places}
+    else:
+        main = {f"sun_{p}": tables[f"sun_{p}"].to_numpy() for p in places}
+    main["mean"] = np.mean(list(main.values()), axis=0)
     cols = {}
-    for p in places:
-        if kind == "wind":
-            cols[f"curve_{p}"] = power_curve(tables[f"wind_{p}"].to_numpy()).ravel()
-        else:
-            cols[f"sun_{p}"] = tables[f"sun_{p}"].to_numpy().ravel()
-            if p in ("de_east", "de_southeast"):
-                cols[f"temp_{p}"] = tables[f"temp_{p}"].to_numpy().ravel()
+    for name, v in main.items():
+        edge = np.pad(v, ((0, 0), (1, 1)), mode="edge")
+        cols[name], cols[f"{name}_near"] = v, (edge[:, :-2] + edge[:, 2:]) / 2
+    cols["mean_day"] = np.repeat(main["mean"].mean(axis=1, keepdims=True), 24, axis=1)
+    if kind == "wind":
+        cols |= {f"speed_{p}": tables[f"wind_{p}"].to_numpy() for p in places}
+        # the Belgian places lie just west of the German ones
+        cols |= {
+            f"curve_{p}": power_curve(tables[f"wind_{p}"].to_numpy()) for p in ("be_offshore", "be_inland")
+        }
+    else:
+        cols |= {f"temp_{p}": tables[f"temp_{p}"].to_numpy() for p in ("de_east", "de_southeast")}
     index = tables[f"wind_{places[0]}"].index
-    x = pd.DataFrame(cols, index=pd.MultiIndex.from_product([index, range(24)], names=["day", "hour"]))
-    x["mean"] = x.mean(axis=1)
+    x = pd.DataFrame(
+        {k: v.ravel() for k, v in cols.items()},
+        index=pd.MultiIndex.from_product([index, range(24)], names=["day", "hour"]),
+    )
     x["hour"] = x.index.get_level_values("hour")
     x["season"] = np.cos(2 * np.pi * index.day_of_year.to_numpy() / 365.25).repeat(24)
     return x
@@ -59,6 +72,8 @@ def own_forecast(tables: dict[str, pd.DataFrame], kind: str) -> pd.DataFrame:
     for start in pd.date_range(first.replace(day=1) + pd.offsets.MonthBegin(1), days[-1], freq="MS"):
         month = days[(days >= start) & (days < start + pd.offsets.MonthBegin(1))]
         train = days[(days >= WEATHER_START) & (days <= start - pd.Timedelta(days=settled.days + 1))]
+        if len(train) < WARM_UP_DAYS:
+            continue
         y = share.loc[train].to_numpy().ravel()
         xt = x.loc[(train, slice(None)), :]
         ok = np.isfinite(y) & np.isfinite(xt["mean"].to_numpy())
@@ -66,7 +81,20 @@ def own_forecast(tables: dict[str, pd.DataFrame], kind: str) -> pd.DataFrame:
         got = model.predict(x.loc[(month, slice(None)), :]).reshape(-1, 24)
         got[~np.isfinite(x.loc[(month, slice(None)), "mean"].to_numpy().reshape(-1, 24))] = np.nan
         out.loc[month] = np.clip(got, 0, None) * known_top.loc[month].to_numpy()[:, None]
-    return out
+    return follow_level(out, actual, settled.days + 1)
+
+
+def follow_level(forecast: pd.DataFrame, actual: pd.DataFrame, lag: int, window: int = 28) -> pd.DataFrame:
+    """Scale by how much the last four measured weeks came out above or below their forecast.
+
+    Without this the wind forecast ran 12% low in the validation months.
+    """
+    known = forecast.notna().all(axis=1) & actual.notna().all(axis=1)
+    f, a = (
+        t.mean(axis=1).where(known).shift(lag).rolling(window, min_periods=14).mean()
+        for t in (forecast, actual)
+    )
+    return forecast.mul((a / f).clip(0.7, 1.4).fillna(1.0), axis=0)
 
 
 def rebuild() -> None:

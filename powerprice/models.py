@@ -142,8 +142,12 @@ def gbm(
     start: pd.Timestamp = TRAIN_START,
     rows: pd.DataFrame | None = None,
     target: pd.DataFrame | None = None,
-    blocks: list[pd.DatetimeIndex] | None = None,
+    alarm: float | None = None,
 ) -> np.ndarray:
+    """With `alarm`, look once a week and refit only when the model got worse than it used to be.
+
+    Worse means: over the last 28 days its error, as a share of last week's-price error, is above `alarm`.
+    """
     x = hourly_rows(panel, market, info) if rows is None else rows
     y = panel.target(f"price_{market}") if target is None else target
     all_days = y.index
@@ -151,17 +155,37 @@ def gbm(
     xa, ya = x.to_numpy().reshape(len(all_days), 24, -1), y.to_numpy() - base
     where = pd.Series(np.arange(len(all_days)), index=all_days)
     out = np.empty((len(days), 24, len(quantiles)))
-    at = 0
-    for block in blocks or _blocks(days, s.refit_days):
-        tr = where.loc[_train_days(all_days, block[0], s.window, start)].to_numpy()
-        xt, yt = xa[tr].reshape(-1, xa.shape[2]), ya[tr].ravel()
-        ok = np.isfinite(yt)
+    fitted, at = [], 0
+    for block in _blocks(days, s.refit_days if alarm is None else 7):
+        if alarm is None or not fitted or _worse(out[:at], y, days[:at], alarm):
+            tr = where.loc[_train_days(all_days, block[0], s.window, start)].to_numpy()
+            xt, yt = xa[tr].reshape(-1, xa.shape[2]), ya[tr].ravel()
+            ok = np.isfinite(yt)
+            fitted = [
+                lgb.LGBMRegressor(objective="quantile", alpha=q, **gbm_params(s)).fit(xt[ok], yt[ok])
+                for q in quantiles
+            ]
+            REFITS.append(block[0])
         new = where.loc[block].to_numpy()
-        for j, q in enumerate(quantiles):
-            model = lgb.LGBMRegressor(objective="quantile", alpha=q, **gbm_params(s)).fit(xt[ok], yt[ok])
+        for j, model in enumerate(fitted):
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore", UserWarning)
                 got = model.predict(xa[new].reshape(-1, xa.shape[2]))
             out[at : at + len(block), :, j] = got.reshape(-1, 24) + base[new]
         at += len(block)
     return np.sort(out, axis=-1)
+
+
+REFITS: list[pd.Timestamp] = []  # when the last run trained, for the retraining table
+
+
+def _worse(
+    done: np.ndarray, y: pd.DataFrame, days: pd.DatetimeIndex, alarm: float, look_back: int = 28
+) -> bool:
+    if len(days) < look_back:
+        return False
+    recent = days[-look_back:]
+    actual = y.loc[recent].to_numpy()
+    own = np.abs(actual - done[-look_back:, :, done.shape[2] // 2]).mean()
+    last_week = np.abs(actual - y.shift(7).loc[recent].to_numpy()).mean()
+    return bool(own / last_week > alarm)

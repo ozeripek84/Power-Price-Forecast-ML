@@ -41,7 +41,10 @@ MAIN["be"] = MAIN["de"] + [(m, "evening_both") for m in ("lear", "gbm", "chronos
 
 def settings() -> dict:
     """What was chosen on the validation period. The test run refuses to start without it."""
-    return json.loads(SETTINGS.read_text()) if SETTINGS.exists() else {"frozen": False}
+    if SETTINGS.exists():
+        return json.loads(SETTINGS.read_text())
+    found = {p.name.split(".")[0]: json.loads(p.read_text()) for p in RESULTS.glob("tuning/*.chosen.json")}
+    return {"frozen": False} | found
 
 
 def path_of(period: str, market: str, model: str, info: str) -> Path:
@@ -84,6 +87,8 @@ def forecast(
     if model in ("lear", "gbm"):
         kind = models.LearSettings if model == "lear" else models.GbmSettings
         s = kind(**chosen.get(model, {}))
+        if refit == "alarm":
+            return models.gbm(panel, market, info, days, s, start=start, alarm=chosen["alarm"][market])
         if refit:
             s = dataclasses.replace(s, refit_days=REFIT[refit])
         return getattr(models, model)(panel, market, info, days, s, start=start)
@@ -106,5 +111,7 @@ def run(tables: dict, period: str, market: str, model: str, info: str) -> dict:
     save(path, q, days)
     peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / (1e6 if sys.platform == "darwin" else 1e3)
     cost = {"seconds": round(time.time() - began, 1), "days": len(days), "peak_mb": round(peak)}
+    if models.REFITS:
+        cost["fits"] = len(models.REFITS)
     path.with_suffix(".json").write_text(json.dumps(cost) + "\n")
     return cost

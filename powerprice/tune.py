@@ -109,4 +109,7 @@ def freeze() -> None:
     parts = {
         p.name.removesuffix(".chosen.json"): json.loads(p.read_text()) for p in TRIALS.glob("*.chosen.json")
     }
+    # the retraining alarm: 10% worse, against last week's price, than on the validation period
+    valid = json.loads((RESULTS / "validation.json").read_text())
+    parts["alarm"] = {m: round(1.1 * valid[m]["models"]["gbm/gate"]["rmae"], 4) for m in MARKETS}
     SETTINGS.write_text(json.dumps({"frozen": True} | dict(sorted(parts.items())), indent=1) + "\n")
