@@ -1,0 +1,13 @@
+{
+ "last_week": 30.15,
+ "prices": 18.472,
+ "gate": 12.038,
+ "evening": 10.878,
+ "actual_generation": 11.635,
+ "shuffled_labels": 38.388,
+ "last_weeks_mean": 38.605,
+ "weather_of_another_day": 18.569,
+ "price_of_the_day_itself": 2.097,
+ "random_hours": 8.883,
+ "random_days": 11.194
+}

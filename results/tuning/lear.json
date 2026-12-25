@@ -1,0 +1,44 @@
+[
+ {
+  "refit_days": 1,
+  "window": null,
+  "de": 0.4499,
+  "be": 0.4728,
+  "score": 0.4614
+ },
+ {
+  "refit_days": 1,
+  "window": 364,
+  "de": 0.4542,
+  "be": 0.4772,
+  "score": 0.4657
+ },
+ {
+  "refit_days": 7,
+  "window": null,
+  "de": 0.4631,
+  "be": 0.4835,
+  "score": 0.4733
+ },
+ {
+  "refit_days": 7,
+  "window": 364,
+  "de": 0.4675,
+  "be": 0.4892,
+  "score": 0.4784
+ },
+ {
+  "refit_days": 28,
+  "window": null,
+  "de": 0.4815,
+  "be": 0.5017,
+  "score": 0.4916
+ },
+ {
+  "refit_days": 28,
+  "window": 364,
+  "de": 0.4855,
+  "be": 0.5058,
+  "score": 0.4957
+ }
+]
