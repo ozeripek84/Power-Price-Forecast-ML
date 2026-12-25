@@ -58,12 +58,15 @@ def tune_gbm(tables, n: int = 40) -> dict:
         return models.gbm(Panel(tables), m, "gate", DAYS, s, quantiles=[0.5], rows=rows[m])[..., 0]
 
     first = [_score(tables, dataclasses.asdict(s), lambda m, s=s: middle(m, s)) for s in gbm_candidates(n)]
-    best = sorted(first, key=lambda t: t["score"])[:3]
     names = [f.name for f in dataclasses.fields(models.GbmSettings)]
     second = []
-    for b in best:  # the three best again, refitted every week
-        s = models.GbmSettings(**({k: b[k] for k in names} | {"refit_days": 7}))
-        second.append(_score(tables, dataclasses.asdict(s), lambda m, s=s: middle(m, s)))
+    # the three best again, refitted more often and with shorter memories: 180 days won at the edge
+    for b in sorted(first, key=lambda t: t["score"])[:3]:
+        for window in (180, 120, 90):
+            for refit in (7, 1):
+                s = models.GbmSettings(**({k: b[k] for k in names} | {"refit_days": refit, "window": window}))
+                second.append(_score(tables, dataclasses.asdict(s), lambda m, s=s: middle(m, s)))
+                print(second[-1], flush=True)
     top = _write("gbm", first + second)
     return {k: top[k] for k in names}
 
