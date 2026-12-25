@@ -1,0 +1,987 @@
+{
+ "de": {
+  "days": 245,
+  "mean_price": 79.64,
+  "models": {
+   "chronos2/gate": {
+    "mae": 12.0789,
+    "rmae": 0.4006,
+    "crps": 9.5584,
+    "coverage": 0.7653,
+    "width": 34.3314,
+    "calibration_error": 0.0211,
+    "crps_fixed": 9.566,
+    "coverage_fixed": 0.8206,
+    "width_fixed": 39.2067,
+    "reliability": [
+     0.1332,
+     0.2434,
+     0.343,
+     0.4328,
+     0.5236,
+     0.6104,
+     0.7012,
+     0.801,
+     0.8985
+    ]
+   },
+   "chronos3-mini/gate": {
+    "mae": 11.359,
+    "rmae": 0.3767,
+    "crps": 9.0067,
+    "coverage": 0.818,
+    "width": 35.4705,
+    "calibration_error": 0.0146,
+    "crps_fixed": 9.0155,
+    "coverage_fixed": 0.8216,
+    "width_fixed": 37.7163,
+    "reliability": [
+     0.1051,
+     0.2102,
+     0.3119,
+     0.4051,
+     0.5104,
+     0.6192,
+     0.7199,
+     0.8269,
+     0.9231
+    ]
+   },
+   "gbm/evening": {
+    "mae": 10.7659,
+    "rmae": 0.3571,
+    "crps": 8.8243,
+    "coverage": 0.5886,
+    "width": 23.7424,
+    "calibration_error": 0.0703,
+    "crps_fixed": 8.7438,
+    "coverage_fixed": 0.8316,
+    "width_fixed": 37.0907,
+    "reliability": [
+     0.2003,
+     0.2886,
+     0.3634,
+     0.4241,
+     0.493,
+     0.5541,
+     0.6192,
+     0.6889,
+     0.7886
+    ]
+   },
+   "gbm/gate": {
+    "mae": 11.8792,
+    "rmae": 0.394,
+    "crps": 9.7343,
+    "coverage": 0.5721,
+    "width": 25.6279,
+    "calibration_error": 0.0702,
+    "crps_fixed": 9.6213,
+    "coverage_fixed": 0.8316,
+    "width_fixed": 41.0177,
+    "reliability": [
+     0.208,
+     0.2927,
+     0.3689,
+     0.4357,
+     0.5022,
+     0.5648,
+     0.6294,
+     0.701,
+     0.7801
+    ]
+   },
+   "gbm/prices": {
+    "mae": 18.2879,
+    "rmae": 0.6066,
+    "crps": 15.225,
+    "coverage": 0.5612,
+    "width": 37.1169,
+    "calibration_error": 0.0755,
+    "crps_fixed": 15.0036,
+    "coverage_fixed": 0.8146,
+    "width_fixed": 61.9345,
+    "reliability": [
+     0.2155,
+     0.3105,
+     0.3748,
+     0.4372,
+     0.501,
+     0.5643,
+     0.6247,
+     0.6935,
+     0.7767
+    ]
+   },
+   "lear/evening": {
+    "mae": 12.6885,
+    "rmae": 0.4208,
+    "crps": 10.2454,
+    "coverage": 0.7631,
+    "width": 36.9882,
+    "calibration_error": 0.0177,
+    "crps_fixed": 10.2693,
+    "coverage_fixed": 0.8039,
+    "width_fixed": 42.5902,
+    "reliability": [
+     0.1051,
+     0.1939,
+     0.2918,
+     0.3893,
+     0.4823,
+     0.5762,
+     0.6709,
+     0.7728,
+     0.8682
+    ]
+   },
+   "lear/gate": {
+    "mae": 13.5652,
+    "rmae": 0.4499,
+    "crps": 10.9235,
+    "coverage": 0.7718,
+    "width": 40.0682,
+    "calibration_error": 0.015,
+    "crps_fixed": 10.9497,
+    "coverage_fixed": 0.7995,
+    "width_fixed": 44.4927,
+    "reliability": [
+     0.1054,
+     0.1976,
+     0.2956,
+     0.3852,
+     0.4803,
+     0.577,
+     0.6818,
+     0.776,
+     0.8772
+    ]
+   },
+   "lear/prices": {
+    "mae": 17.4033,
+    "rmae": 0.5772,
+    "crps": 14.0868,
+    "coverage": 0.7599,
+    "width": 50.2653,
+    "calibration_error": 0.0228,
+    "crps_fixed": 14.1104,
+    "coverage_fixed": 0.7901,
+    "width_fixed": 57.2937,
+    "reliability": [
+     0.1311,
+     0.2349,
+     0.3293,
+     0.4301,
+     0.5245,
+     0.6238,
+     0.7189,
+     0.8036,
+     0.8908
+    ]
+   },
+   "naive/none": {
+    "mae": 30.1504,
+    "rmae": 1.0,
+    "crps": 25.3883,
+    "coverage": 0.7689,
+    "width": 97.5121,
+    "calibration_error": 0.0063,
+    "crps_fixed": 25.4169,
+    "coverage_fixed": 0.7747,
+    "width_fixed": 107.9156,
+    "reliability": [
+     0.1119,
+     0.2026,
+     0.2964,
+     0.3903,
+     0.4998,
+     0.6048,
+     0.7048,
+     0.8005,
+     0.8808
+    ]
+   }
+  },
+  "tests": {
+   "trees against LEAR": {
+    "a": "gbm/gate",
+    "b": "lear/gate",
+    "diff": -1.686,
+    "low": -2.398,
+    "high": -0.965,
+    "percent": -12.43,
+    "p": 1e-05,
+    "p_holm": 2e-05
+   },
+   "evening forecast, trees": {
+    "a": "gbm/evening",
+    "b": "gbm/gate",
+    "diff": -1.113,
+    "low": -1.636,
+    "high": -0.658,
+    "percent": -9.37,
+    "p": 1e-05,
+    "p_holm": 3e-05
+   },
+   "evening forecast, LEAR": {
+    "a": "lear/evening",
+    "b": "lear/gate",
+    "diff": -0.877,
+    "low": -1.234,
+    "high": -0.429,
+    "percent": -6.46,
+    "p": 4e-05,
+    "p_holm": 4e-05
+   }
+  },
+  "hard": {
+   "negative prices": {
+    "share": 0.0951,
+    "chronos2/gate": 14.31,
+    "chronos3-mini/gate": 14.07,
+    "gbm/evening": 12.08,
+    "gbm/gate": 13.22,
+    "gbm/prices": 25.55,
+    "lear/evening": 17.97,
+    "lear/gate": 18.03,
+    "lear/prices": 25.65,
+    "naive/none": 41.75
+   },
+   "price spikes (above twice the usual high)": {
+    "share": 0.0075,
+    "chronos2/gate": 105.76,
+    "chronos3-mini/gate": 108.21,
+    "gbm/evening": 126.72,
+    "gbm/gate": 128.27,
+    "gbm/prices": 150.45,
+    "lear/evening": 102.22,
+    "lear/gate": 113.49,
+    "lear/prices": 138.71,
+    "naive/none": 137.63
+   },
+   "public holidays": {
+    "share": 0.0245,
+    "chronos2/gate": 13.72,
+    "chronos3-mini/gate": 12.94,
+    "gbm/evening": 11.67,
+    "gbm/gate": 12.67,
+    "gbm/prices": 18.55,
+    "lear/evening": 13.17,
+    "lear/gate": 12.05,
+    "lear/prices": 18.46,
+    "naive/none": 37.24
+   },
+   "weekends": {
+    "share": 0.2857,
+    "chronos2/gate": 12.16,
+    "chronos3-mini/gate": 11.16,
+    "gbm/evening": 10.01,
+    "gbm/gate": 10.92,
+    "gbm/prices": 17.73,
+    "lear/evening": 12.76,
+    "lear/gate": 13.45,
+    "lear/prices": 17.33,
+    "naive/none": 30.87
+   },
+   "dark and still days (top 10% residual load)": {
+    "share": 0.102,
+    "chronos2/gate": 12.55,
+    "chronos3-mini/gate": 12.38,
+    "gbm/evening": 12.87,
+    "gbm/gate": 14.4,
+    "gbm/prices": 19.0,
+    "lear/evening": 13.5,
+    "lear/gate": 14.88,
+    "lear/prices": 17.52,
+    "naive/none": 32.25
+   },
+   "all hours": {
+    "share": 1.0,
+    "chronos2/gate": 12.08,
+    "chronos3-mini/gate": 11.36,
+    "gbm/evening": 10.77,
+    "gbm/gate": 11.88,
+    "gbm/prices": 18.29,
+    "lear/evening": 12.69,
+    "lear/gate": 13.57,
+    "lear/prices": 17.4,
+    "naive/none": 30.15
+   }
+  },
+  "battery": {
+   "perfect_eur_per_day": 257.26,
+   "share_of_perfect": {
+    "chronos2/gate": 0.9686,
+    "chronos3-mini/gate": 0.9749,
+    "gbm/evening": 0.9782,
+    "gbm/gate": 0.9653,
+    "gbm/prices": 0.9388,
+    "lear/evening": 0.9734,
+    "lear/gate": 0.9682,
+    "lear/prices": 0.9525,
+    "naive/none": 0.8795
+   }
+  },
+  "months": {
+   "2025-03": {
+    "last_week_mae": 35.685,
+    "lear/gate": {
+     "mae": 14.522,
+     "rmae": 0.407,
+     "coverage": 0.7648,
+     "coverage_fixed": 0.7594
+    },
+    "gbm/gate": {
+     "mae": 10.891,
+     "rmae": 0.3052,
+     "coverage": 0.5228,
+     "coverage_fixed": 0.8185
+    },
+    "psi": {
+     "price": 0.172,
+     "residual load": 0.099
+    }
+   },
+   "2025-04": {
+    "last_week_mae": 26.404,
+    "lear/gate": {
+     "mae": 11.58,
+     "rmae": 0.4386,
+     "coverage": 0.8375,
+     "coverage_fixed": 0.8403
+    },
+    "gbm/gate": {
+     "mae": 11.595,
+     "rmae": 0.4391,
+     "coverage": 0.5861,
+     "coverage_fixed": 0.8306
+    },
+    "psi": {
+     "price": 0.149,
+     "residual load": 0.045
+    }
+   },
+   "2025-05": {
+    "last_week_mae": 27.857,
+    "lear/gate": {
+     "mae": 14.74,
+     "rmae": 0.5292,
+     "coverage": 0.7151,
+     "coverage_fixed": 0.7554
+    },
+    "gbm/gate": {
+     "mae": 12.708,
+     "rmae": 0.4562,
+     "coverage": 0.5444,
+     "coverage_fixed": 0.8145
+    },
+    "psi": {
+     "price": 0.351,
+     "residual load": 0.52
+    }
+   },
+   "2025-06": {
+    "last_week_mae": 27.994,
+    "lear/gate": {
+     "mae": 13.715,
+     "rmae": 0.4899,
+     "coverage": 0.7583,
+     "coverage_fixed": 0.825
+    },
+    "gbm/gate": {
+     "mae": 12.47,
+     "rmae": 0.4455,
+     "coverage": 0.6028,
+     "coverage_fixed": 0.8361
+    },
+    "psi": {
+     "price": 0.403,
+     "residual load": 0.766
+    }
+   },
+   "2025-07": {
+    "last_week_mae": 18.842,
+    "lear/gate": {
+     "mae": 12.277,
+     "rmae": 0.6516,
+     "coverage": 0.8495,
+     "coverage_fixed": 0.9032
+    },
+    "gbm/gate": {
+     "mae": 10.704,
+     "rmae": 0.5681,
+     "coverage": 0.5565,
+     "coverage_fixed": 0.8495
+    },
+    "psi": {
+     "price": 0.312,
+     "residual load": 0.366
+    }
+   },
+   "2025-08": {
+    "last_week_mae": 20.055,
+    "lear/gate": {
+     "mae": 11.711,
+     "rmae": 0.584,
+     "coverage": 0.7742,
+     "coverage_fixed": 0.7648
+    },
+    "gbm/gate": {
+     "mae": 10.513,
+     "rmae": 0.5242,
+     "coverage": 0.5712,
+     "coverage_fixed": 0.828
+    },
+    "psi": {
+     "price": 0.309,
+     "residual load": 0.297
+    }
+   },
+   "2025-09": {
+    "last_week_mae": 41.104,
+    "lear/gate": {
+     "mae": 15.411,
+     "rmae": 0.3749,
+     "coverage": 0.7306,
+     "coverage_fixed": 0.7514
+    },
+    "gbm/gate": {
+     "mae": 15.422,
+     "rmae": 0.3752,
+     "coverage": 0.5681,
+     "coverage_fixed": 0.8083
+    },
+    "psi": {
+     "price": 0.151,
+     "residual load": 0.148
+    }
+   },
+   "2025-10": {
+    "last_week_mae": 43.426,
+    "lear/gate": {
+     "mae": 14.565,
+     "rmae": 0.3354,
+     "coverage": 0.7446,
+     "coverage_fixed": 0.797
+    },
+    "gbm/gate": {
+     "mae": 10.855,
+     "rmae": 0.25,
+     "coverage": 0.6263,
+     "coverage_fixed": 0.8669
+    },
+    "psi": {
+     "price": 0.133,
+     "residual load": 0.132
+    }
+   }
+  }
+ },
+ "be": {
+  "days": 245,
+  "mean_price": 72.78,
+  "models": {
+   "chronos2/gate": {
+    "mae": 11.9217,
+    "rmae": 0.4256,
+    "crps": 9.4855,
+    "coverage": 0.7544,
+    "width": 33.2255,
+    "calibration_error": 0.0292,
+    "crps_fixed": 9.4946,
+    "coverage_fixed": 0.819,
+    "width_fixed": 39.6515,
+    "reliability": [
+     0.142,
+     0.2536,
+     0.3478,
+     0.4444,
+     0.5362,
+     0.6255,
+     0.709,
+     0.8009,
+     0.8964
+    ]
+   },
+   "chronos3-mini/gate": {
+    "mae": 11.4387,
+    "rmae": 0.4084,
+    "crps": 9.0468,
+    "coverage": 0.7968,
+    "width": 34.2172,
+    "calibration_error": 0.0104,
+    "crps_fixed": 9.0597,
+    "coverage_fixed": 0.8218,
+    "width_fixed": 37.5124,
+    "reliability": [
+     0.1124,
+     0.2184,
+     0.316,
+     0.4095,
+     0.5037,
+     0.6122,
+     0.7068,
+     0.8054,
+     0.9092
+    ]
+   },
+   "gbm/evening": {
+    "mae": 11.4404,
+    "rmae": 0.4084,
+    "crps": 9.4172,
+    "coverage": 0.5912,
+    "width": 24.1613,
+    "calibration_error": 0.0685,
+    "crps_fixed": 9.323,
+    "coverage_fixed": 0.8241,
+    "width_fixed": 39.2652,
+    "reliability": [
+     0.2027,
+     0.2901,
+     0.3672,
+     0.432,
+     0.4947,
+     0.557,
+     0.6267,
+     0.7032,
+     0.7937
+    ]
+   },
+   "gbm/evening_both": {
+    "mae": 11.3506,
+    "rmae": 0.4052,
+    "crps": 9.3455,
+    "coverage": 0.5833,
+    "width": 23.4261,
+    "calibration_error": 0.07,
+    "crps_fixed": 9.2437,
+    "coverage_fixed": 0.8245,
+    "width_fixed": 38.9113,
+    "reliability": [
+     0.2032,
+     0.2883,
+     0.3658,
+     0.4277,
+     0.4922,
+     0.5541,
+     0.625,
+     0.6971,
+     0.7864
+    ]
+   },
+   "gbm/gate": {
+    "mae": 11.3844,
+    "rmae": 0.4064,
+    "crps": 9.4078,
+    "coverage": 0.5883,
+    "width": 24.2001,
+    "calibration_error": 0.0686,
+    "crps_fixed": 9.3094,
+    "coverage_fixed": 0.8235,
+    "width_fixed": 39.4226,
+    "reliability": [
+     0.2051,
+     0.2969,
+     0.3685,
+     0.4369,
+     0.5,
+     0.5599,
+     0.632,
+     0.7054,
+     0.7932
+    ]
+   },
+   "gbm/prices": {
+    "mae": 17.0696,
+    "rmae": 0.6094,
+    "crps": 14.1458,
+    "coverage": 0.5493,
+    "width": 33.416,
+    "calibration_error": 0.0814,
+    "crps_fixed": 13.9185,
+    "coverage_fixed": 0.8134,
+    "width_fixed": 56.8193,
+    "reliability": [
+     0.2196,
+     0.2968,
+     0.3692,
+     0.4318,
+     0.4925,
+     0.5495,
+     0.6026,
+     0.6716,
+     0.7689
+    ]
+   },
+   "lear/evening": {
+    "mae": 13.2553,
+    "rmae": 0.4732,
+    "crps": 10.6345,
+    "coverage": 0.7667,
+    "width": 38.6105,
+    "calibration_error": 0.0349,
+    "crps_fixed": 10.6573,
+    "coverage_fixed": 0.7998,
+    "width_fixed": 43.5537,
+    "reliability": [
+     0.0995,
+     0.1794,
+     0.2718,
+     0.3616,
+     0.4548,
+     0.5515,
+     0.65,
+     0.751,
+     0.8662
+    ]
+   },
+   "lear/gate": {
+    "mae": 13.2433,
+    "rmae": 0.4728,
+    "crps": 10.6314,
+    "coverage": 0.7651,
+    "width": 38.4793,
+    "calibration_error": 0.0376,
+    "crps_fixed": 10.654,
+    "coverage_fixed": 0.8007,
+    "width_fixed": 43.5127,
+    "reliability": [
+     0.0971,
+     0.1796,
+     0.269,
+     0.3554,
+     0.4519,
+     0.5471,
+     0.6468,
+     0.7522,
+     0.8622
+    ]
+   },
+   "lear/prices": {
+    "mae": 16.3444,
+    "rmae": 0.5835,
+    "crps": 13.1169,
+    "coverage": 0.758,
+    "width": 47.5357,
+    "calibration_error": 0.027,
+    "crps_fixed": 13.1409,
+    "coverage_fixed": 0.8061,
+    "width_fixed": 54.2254,
+    "reliability": [
+     0.1124,
+     0.1937,
+     0.2832,
+     0.3726,
+     0.4619,
+     0.5605,
+     0.6638,
+     0.7634,
+     0.8702
+    ]
+   },
+   "naive/none": {
+    "mae": 28.0105,
+    "rmae": 1.0,
+    "crps": 23.2825,
+    "coverage": 0.7662,
+    "width": 89.929,
+    "calibration_error": 0.0125,
+    "crps_fixed": 23.308,
+    "coverage_fixed": 0.7818,
+    "width_fixed": 99.49,
+    "reliability": [
+     0.1177,
+     0.2145,
+     0.3107,
+     0.409,
+     0.5134,
+     0.616,
+     0.7102,
+     0.7956,
+     0.8838
+    ]
+   }
+  },
+  "tests": {
+   "trees against LEAR": {
+    "a": "gbm/gate",
+    "b": "lear/gate",
+    "diff": -1.859,
+    "low": -2.379,
+    "high": -1.256,
+    "percent": -14.04,
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   "evening forecast, trees": {
+    "a": "gbm/evening",
+    "b": "gbm/gate",
+    "diff": 0.056,
+    "low": -0.049,
+    "high": 0.162,
+    "percent": 0.49,
+    "p": 0.30096,
+    "p_holm": 0.60191
+   },
+   "evening forecast, LEAR": {
+    "a": "lear/evening",
+    "b": "lear/gate",
+    "diff": 0.012,
+    "low": -0.049,
+    "high": 0.085,
+    "percent": 0.09,
+    "p": 0.7231,
+    "p_holm": 0.7231
+   }
+  },
+  "hard": {
+   "negative prices": {
+    "share": 0.0883,
+    "chronos2/gate": 16.62,
+    "chronos3-mini/gate": 16.46,
+    "gbm/evening": 15.32,
+    "gbm/evening_both": 15.3,
+    "gbm/gate": 15.24,
+    "gbm/prices": 26.6,
+    "lear/evening": 18.4,
+    "lear/gate": 18.24,
+    "lear/prices": 26.3,
+    "naive/none": 43.41
+   },
+   "price spikes (above twice the usual high)": {
+    "share": 0.0032,
+    "chronos2/gate": 109.57,
+    "chronos3-mini/gate": 117.28,
+    "gbm/evening": 136.43,
+    "gbm/evening_both": 136.75,
+    "gbm/gate": 135.86,
+    "gbm/prices": 146.19,
+    "lear/evening": 120.97,
+    "lear/gate": 118.88,
+    "lear/prices": 137.45,
+    "naive/none": 146.35
+   },
+   "public holidays": {
+    "share": 0.0327,
+    "chronos2/gate": 16.81,
+    "chronos3-mini/gate": 17.71,
+    "gbm/evening": 15.09,
+    "gbm/evening_both": 14.81,
+    "gbm/gate": 14.53,
+    "gbm/prices": 20.77,
+    "lear/evening": 16.4,
+    "lear/gate": 16.5,
+    "lear/prices": 18.96,
+    "naive/none": 27.67
+   },
+   "weekends": {
+    "share": 0.2857,
+    "chronos2/gate": 12.73,
+    "chronos3-mini/gate": 11.89,
+    "gbm/evening": 11.55,
+    "gbm/evening_both": 11.43,
+    "gbm/gate": 11.44,
+    "gbm/prices": 18.23,
+    "lear/evening": 13.53,
+    "lear/gate": 13.55,
+    "lear/prices": 16.67,
+    "naive/none": 30.09
+   },
+   "dark and still days (top 10% residual load)": {
+    "share": 0.102,
+    "chronos2/gate": 9.33,
+    "chronos3-mini/gate": 8.29,
+    "gbm/evening": 8.83,
+    "gbm/evening_both": 8.73,
+    "gbm/gate": 8.66,
+    "gbm/prices": 14.18,
+    "lear/evening": 9.73,
+    "lear/gate": 9.75,
+    "lear/prices": 13.38,
+    "naive/none": 27.24
+   },
+   "all hours": {
+    "share": 1.0,
+    "chronos2/gate": 11.92,
+    "chronos3-mini/gate": 11.44,
+    "gbm/evening": 11.44,
+    "gbm/evening_both": 11.35,
+    "gbm/gate": 11.38,
+    "gbm/prices": 17.07,
+    "lear/evening": 13.26,
+    "lear/gate": 13.24,
+    "lear/prices": 16.34,
+    "naive/none": 28.01
+   }
+  },
+  "battery": {
+   "perfect_eur_per_day": 232.17,
+   "share_of_perfect": {
+    "chronos2/gate": 0.96,
+    "chronos3-mini/gate": 0.9638,
+    "gbm/evening": 0.9406,
+    "gbm/evening_both": 0.9521,
+    "gbm/gate": 0.9499,
+    "gbm/prices": 0.9078,
+    "lear/evening": 0.9594,
+    "lear/gate": 0.96,
+    "lear/prices": 0.9395,
+    "naive/none": 0.8771
+   }
+  },
+  "months": {
+   "2025-03": {
+    "last_week_mae": 29.797,
+    "lear/gate": {
+     "mae": 12.904,
+     "rmae": 0.4331,
+     "coverage": 0.7513,
+     "coverage_fixed": 0.7513
+    },
+    "gbm/gate": {
+     "mae": 9.923,
+     "rmae": 0.333,
+     "coverage": 0.5605,
+     "coverage_fixed": 0.8522
+    },
+    "psi": {
+     "price": 0.162,
+     "residual load": 0.084
+    }
+   },
+   "2025-04": {
+    "last_week_mae": 25.59,
+    "lear/gate": {
+     "mae": 12.232,
+     "rmae": 0.478,
+     "coverage": 0.7903,
+     "coverage_fixed": 0.7944
+    },
+    "gbm/gate": {
+     "mae": 11.877,
+     "rmae": 0.4641,
+     "coverage": 0.5694,
+     "coverage_fixed": 0.7819
+    },
+    "psi": {
+     "price": 0.174,
+     "residual load": 0.889
+    }
+   },
+   "2025-05": {
+    "last_week_mae": 29.509,
+    "lear/gate": {
+     "mae": 17.018,
+     "rmae": 0.5767,
+     "coverage": 0.672,
+     "coverage_fixed": 0.7554
+    },
+    "gbm/gate": {
+     "mae": 13.889,
+     "rmae": 0.4707,
+     "coverage": 0.5874,
+     "coverage_fixed": 0.8105
+    },
+    "psi": {
+     "price": 0.368,
+     "residual load": 1.848
+    }
+   },
+   "2025-06": {
+    "last_week_mae": 25.305,
+    "lear/gate": {
+     "mae": 13.589,
+     "rmae": 0.537,
+     "coverage": 0.775,
+     "coverage_fixed": 0.8569
+    },
+    "gbm/gate": {
+     "mae": 11.789,
+     "rmae": 0.4659,
+     "coverage": 0.6083,
+     "coverage_fixed": 0.8236
+    },
+    "psi": {
+     "price": 0.327,
+     "residual load": 1.763
+    }
+   },
+   "2025-07": {
+    "last_week_mae": 21.197,
+    "lear/gate": {
+     "mae": 14.593,
+     "rmae": 0.6885,
+     "coverage": 0.8105,
+     "coverage_fixed": 0.8522
+    },
+    "gbm/gate": {
+     "mae": 12.593,
+     "rmae": 0.5941,
+     "coverage": 0.5417,
+     "coverage_fixed": 0.8132
+    },
+    "psi": {
+     "price": 0.251,
+     "residual load": 1.624
+    }
+   },
+   "2025-08": {
+    "last_week_mae": 21.947,
+    "lear/gate": {
+     "mae": 11.338,
+     "rmae": 0.5166,
+     "coverage": 0.793,
+     "coverage_fixed": 0.8065
+    },
+    "gbm/gate": {
+     "mae": 10.359,
+     "rmae": 0.472,
+     "coverage": 0.5981,
+     "coverage_fixed": 0.8468
+    },
+    "psi": {
+     "price": 0.37,
+     "residual load": 1.064
+    }
+   },
+   "2025-09": {
+    "last_week_mae": 35.845,
+    "lear/gate": {
+     "mae": 12.986,
+     "rmae": 0.3623,
+     "coverage": 0.7486,
+     "coverage_fixed": 0.7611
+    },
+    "gbm/gate": {
+     "mae": 11.834,
+     "rmae": 0.3302,
+     "coverage": 0.5972,
+     "coverage_fixed": 0.8083
+    },
+    "psi": {
+     "price": 0.433,
+     "residual load": 0.645
+    }
+   },
+   "2025-10": {
+    "last_week_mae": 34.981,
+    "lear/gate": {
+     "mae": 11.256,
+     "rmae": 0.3218,
+     "coverage": 0.7809,
+     "coverage_fixed": 0.828
+    },
+    "gbm/gate": {
+     "mae": 8.853,
+     "rmae": 0.2531,
+     "coverage": 0.6438,
+     "coverage_fixed": 0.8495
+    },
+    "psi": {
+     "price": 0.168,
+     "residual load": 0.093
+    }
+   }
+  }
+ }
+}
