@@ -1,0 +1,58 @@
+[
+ {
+  "context_days": 340,
+  "info": "gate",
+  "de": 0.3767,
+  "be": 0.4084,
+  "score": 0.3925
+ },
+ {
+  "context_days": 28,
+  "info": "gate",
+  "de": 0.384,
+  "be": 0.4061,
+  "score": 0.3951
+ },
+ {
+  "context_days": 120,
+  "info": "gate",
+  "de": 0.3947,
+  "be": 0.4122,
+  "score": 0.4034
+ },
+ {
+  "context_days": 60,
+  "info": "gate",
+  "de": 0.3987,
+  "be": 0.4152,
+  "score": 0.407
+ },
+ {
+  "context_days": 340,
+  "info": "none",
+  "de": 0.5414,
+  "be": 0.55,
+  "score": 0.5457
+ },
+ {
+  "context_days": 120,
+  "info": "none",
+  "de": 0.564,
+  "be": 0.5639,
+  "score": 0.5639
+ },
+ {
+  "context_days": 60,
+  "info": "none",
+  "de": 0.5697,
+  "be": 0.5721,
+  "score": 0.5709
+ },
+ {
+  "context_days": 28,
+  "info": "none",
+  "de": 0.5892,
+  "be": 0.5884,
+  "score": 0.5888
+ }
+]
