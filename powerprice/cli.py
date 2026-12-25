@@ -24,9 +24,20 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("info")
     s = sub.add_parser("evaluate", help="scores, tests, hard days, battery and drift of a finished period")
     s.add_argument("period", choices=["validation", "test", "crisis"])
+    s = sub.add_parser("tomorrow", help="forecast tomorrow's German prices, hour by hour")
+    s.add_argument("--no-refresh", action="store_true", help="use the data that is already on disk")
+    sub.add_parser("web-model", help="train the small model that runs in a browser")
+    s = sub.add_parser("serve", help="start the web service")
+    s.add_argument("--port", type=int, default=8000)
     a = p.parse_args(argv)
 
-    from . import backtest, controls, data, evaluate, renewables, tune
+    if a.command == "serve":
+        import uvicorn
+
+        uvicorn.run("powerprice.service:app", port=a.port)
+        return
+
+    from . import backtest, controls, data, evaluate, live, renewables, tune, webmodel
 
     if a.command == "download":
         data.download_market()
@@ -44,6 +55,10 @@ def main(argv: list[str] | None = None) -> None:
         print(json.dumps(backtest.run(data.load(), a.period, a.market, a.model, a.info)))
     elif a.command == "evaluate":
         evaluate.evaluate(data.load(), a.period)
+    elif a.command == "tomorrow":
+        print(live.tomorrow(refresh=not a.no_refresh).to_string(index=False))
+    elif a.command == "web-model":
+        webmodel.write(webmodel.train(data.load()))
 
 
 if __name__ == "__main__":

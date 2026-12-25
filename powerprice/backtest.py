@@ -92,9 +92,8 @@ def forecast(
         if refit:
             s = dataclasses.replace(s, refit_days=REFIT[refit])
         return getattr(models, model)(panel, market, info, days, s, start=start)
-    inputs = foundation.make_inputs(
-        panel, market, None if info == "none" else info, days, chosen.get(model, {}).get("context_days", 90)
-    )
+    context_days = foundation.context_days(chosen, model)
+    inputs = foundation.make_inputs(panel, market, None if info == "none" else info, days, context_days)
     return foundation.predict(foundation.load_model(model), inputs)
 
 

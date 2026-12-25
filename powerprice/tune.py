@@ -93,6 +93,7 @@ def tune_foundation(tables, name: str) -> dict:
             print(trials[-1], flush=True)
     _write(name, trials)
     best = min((t for t in trials if t["info"] == "gate"), key=lambda t: t["score"])
+    # the larger Chronos-3 takes the context chosen with the small one: trying it too would take six hours
     return {"context_days": best["context_days"]}
 
 

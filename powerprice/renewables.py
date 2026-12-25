@@ -6,12 +6,15 @@ boosting from the 00:00 UTC weather run to measured generation, refitted every m
 
 from __future__ import annotations
 
+import gzip
+import json
+
 import lightgbm as lgb
 import numpy as np
 import pandas as pd
 
-from .config import OWN_FORECAST, PLACES, WEATHER_START
-from .data import load
+from .config import MODELS, OWN_FORECAST, PLACES, WEATHER_START
+from .data import load, to_days, weather
 from .gate import published_at
 
 WARM_UP_DAYS = 60
@@ -57,35 +60,49 @@ def _weather_rows(tables: dict[str, pd.DataFrame], kind: str) -> pd.DataFrame:
     return x
 
 
-def own_forecast(tables: dict[str, pd.DataFrame], kind: str) -> pd.DataFrame:
-    """Walk forward month by month. NaN until there are enough measured days to learn from."""
+def own_forecast(tables: dict[str, pd.DataFrame], kind: str, keep: bool = False) -> pd.DataFrame:
+    """Walk forward month by month. NaN until there are enough measured days to learn from.
+
+    With `keep` the last fitted model is stored, so tomorrow can be forecast without the whole archive.
+    """
     actual = tables[f"{kind}_actual_de"]
     x = _weather_rows(tables, kind)
     days = actual.index
     out = pd.DataFrame(np.nan, index=days, columns=range(24))
     first = WEATHER_START + pd.Timedelta(days=WARM_UP_DAYS)
+    lag = (published_at(f"{kind}_actual_de", days[0]) - days[0]).days + 1  # days until a day is measured
     # generation is learned as a share of the highest hour of the past year, so new turbines and panels count
-    top = actual.max(axis=1).rolling(365, min_periods=60).max()
-    settled = published_at(f"{kind}_actual_de", days[0]) - days[0]  # how long a day takes to be measured
-    known_top = top.shift(settled.days + 1)
+    known_top = actual.max(axis=1).rolling(365, min_periods=60).max().shift(lag)
     share = actual.div(known_top, axis=0)
     for start in pd.date_range(first.replace(day=1) + pd.offsets.MonthBegin(1), days[-1], freq="MS"):
         month = days[(days >= start) & (days < start + pd.offsets.MonthBegin(1))]
-        train = days[(days >= WEATHER_START) & (days <= start - pd.Timedelta(days=settled.days + 1))]
+        train = days[(days >= WEATHER_START) & (days <= start - pd.Timedelta(days=lag))]
         if len(train) < WARM_UP_DAYS:
             continue
         y = share.loc[train].to_numpy().ravel()
         xt = x.loc[(train, slice(None)), :]
         ok = np.isfinite(y) & np.isfinite(xt["mean"].to_numpy())
         model = lgb.LGBMRegressor(objective="l1", **PARAMS).fit(xt[ok], y[ok])
-        got = model.predict(x.loc[(month, slice(None)), :]).reshape(-1, 24)
-        got[~np.isfinite(x.loc[(month, slice(None)), "mean"].to_numpy().reshape(-1, 24))] = np.nan
-        out.loc[month] = np.clip(got, 0, None) * known_top.loc[month].to_numpy()[:, None]
-    return follow_level(out, actual, settled.days + 1)
+        out.loc[month] = (
+            _predict(model, x.loc[(month, slice(None)), :]) * known_top.loc[month].to_numpy()[:, None]
+        )
+    level = level_ratio(out, actual, lag)
+    if keep:
+        MODELS.mkdir(exist_ok=True)
+        text = model.booster_.model_to_string()
+        (MODELS / f"own_{kind}.txt.gz").write_bytes(gzip.compress(text.encode(), mtime=0))
+        meta = {"top": float(known_top.dropna().iloc[-1]), "ratio": round(float(level.iloc[-1]), 4)}
+        (MODELS / f"own_{kind}.json").write_text(json.dumps(meta) + "\n")
+    return out.mul(level, axis=0)
 
 
-def follow_level(forecast: pd.DataFrame, actual: pd.DataFrame, lag: int, window: int = 28) -> pd.DataFrame:
-    """Scale by how much the last four measured weeks came out above or below their forecast.
+def _predict(model, x: pd.DataFrame) -> np.ndarray:
+    got = np.clip(model.predict(x), 0, None)
+    return np.where(np.isfinite(x["mean"].to_numpy()), got, np.nan).reshape(-1, 24)
+
+
+def level_ratio(forecast: pd.DataFrame, actual: pd.DataFrame, lag: int, window: int = 28) -> pd.Series:
+    """By how much the last four measured weeks came out above or below their forecast.
 
     Without this the wind forecast ran 12% low in the validation months.
     """
@@ -94,13 +111,31 @@ def follow_level(forecast: pd.DataFrame, actual: pd.DataFrame, lag: int, window:
         t.mean(axis=1).where(known).shift(lag).rolling(window, min_periods=14).mean()
         for t in (forecast, actual)
     )
-    return forecast.mul((a / f).clip(0.7, 1.4).fillna(1.0), axis=0)
+    return (a / f).clip(0.7, 1.4).fillna(1.0)
 
 
 def rebuild() -> None:
     """Write the forecast to the repository, one row per hour in whole megawatts."""
     tables = load(weather=True)
-    out = pd.DataFrame({f"{k}_own_de": own_forecast(tables, k).stack() for k in ("wind", "solar")})
+    out = pd.DataFrame({f"{k}_own_de": own_forecast(tables, k, keep=True).stack() for k in ("wind", "solar")})
     out.index.names = ["day", "hour"]
     OWN_FORECAST.parent.mkdir(exist_ok=True)
     out.dropna().round().astype("int32").to_parquet(OWN_FORECAST, compression="zstd")
+
+
+def with_recent_days(tables: dict[str, pd.DataFrame], last: pd.Timestamp, back: int = 21) -> dict:
+    """Fill the days after the stored forecast (at most `back` of them) with the stored models."""
+    stored = tables["wind_own_de"].dropna().index[-1]
+    days = pd.date_range(max(stored + pd.Timedelta(days=1), last - pd.Timedelta(days=back)), last)
+    index = pd.date_range(tables["wind_own_de"].index[0], max(last, tables["wind_own_de"].index[-1]))
+    tables = {k: t.reindex(index) for k, t in tables.items()}
+    if not len(days):
+        return tables
+    hourly = weather(days)
+    fresh = {c: to_days(hourly[c]) for c in hourly}
+    for kind in ("wind", "solar"):
+        text = gzip.decompress((MODELS / f"own_{kind}.txt.gz").read_bytes()).decode()
+        meta = json.loads((MODELS / f"own_{kind}.json").read_text())
+        got = _predict(lgb.Booster(model_str=text), _weather_rows(fresh, kind)) * meta["top"] * meta["ratio"]
+        tables[f"{kind}_own_de"].loc[days] = got
+    return tables

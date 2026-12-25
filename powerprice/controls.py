@@ -98,7 +98,7 @@ def random_split(tables, rows) -> dict:
 def foundation_controls(tables, name: str) -> dict:
     """Give the ready-made model the wrong history, and let it read its neighbours in the batch."""
     pipeline, panel = foundation.load_model(name), Panel(tables)
-    context = settings().get(name, {}).get("context_days", 90)
+    context = foundation.context_days(settings(), name)
     y = tables[f"price_{MARKET}"].loc[DAYS].to_numpy()
 
     def error(share_batch=False, history=None):

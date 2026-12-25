@@ -24,9 +24,5 @@ def test_level_correction_uses_settled_days_only():
     f = pd.DataFrame(100.0, index=days, columns=range(24))
     a = f * 1.2
     a.iloc[40:] = 9999
-    out = renewables.follow_level(f, a, lag=3)
-    assert (
-        np.allclose(out.iloc[42], 120)
-        and np.allclose(out.iloc[5], 100)
-        and not np.allclose(out.iloc[43], 120)
-    )
+    ratio = renewables.level_ratio(f, a, lag=3)
+    assert np.isclose(ratio.iloc[42], 1.2) and ratio.iloc[5] == 1 and not np.isclose(ratio.iloc[43], 1.2)

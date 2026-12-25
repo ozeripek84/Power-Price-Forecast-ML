@@ -50,6 +50,12 @@ def make_inputs(
     return items
 
 
+def context_days(chosen: dict, name: str) -> int:
+    """The context length is tuned once per family, with the cheapest member."""
+    family = "chronos3-mini" if name.startswith("chronos3") else name
+    return chosen.get(family, {}).get("context_days", 90)
+
+
 def load_model(name: str):
     from chronos import BaseChronosPipeline
 

@@ -7,6 +7,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 RESULTS = ROOT / "results"
+MODELS = ROOT / "models"
 OWN_FORECAST = RESULTS / "own_forecast_de.parquet"
 TZ = "Europe/Berlin"  # the same clock as Brussels, and the clock of the auction
 
