@@ -24,6 +24,8 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("info")
     s = sub.add_parser("evaluate", help="scores, tests, hard days, battery and drift of a finished period")
     s.add_argument("period", choices=["validation", "test", "crisis"])
+    s = sub.add_parser("report", help="rebuild README and model card from the result files")
+    s.add_argument("--check", action="store_true", help="change nothing; exit 1 if a number differs")
     s = sub.add_parser("tomorrow", help="forecast tomorrow's German prices, hour by hour")
     s.add_argument("--no-refresh", action="store_true", help="use the data that is already on disk")
     sub.add_parser("web-model", help="train the small model that runs in a browser")
@@ -36,6 +38,10 @@ def main(argv: list[str] | None = None) -> None:
 
         uvicorn.run("powerprice.service:app", port=a.port)
         return
+    if a.command == "report":
+        from . import report
+
+        raise SystemExit(0 if report.build(a.check) else 1)
 
     from . import backtest, controls, data, evaluate, live, renewables, tune, webmodel
 

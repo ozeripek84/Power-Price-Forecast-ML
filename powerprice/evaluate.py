@@ -159,5 +159,14 @@ def evaluate(tables, period: str) -> dict:
         }
         if period != "crisis":
             result[market]["months"] = drift(tables, market, period, qs, fixed, y, last_week, days)
+    if period == "test":
+        costs = {
+            m: {
+                "/".join(p.stem.split("__")[1:]): json.loads(p.read_text())
+                for p in sorted(path_of(period, m, "x", "y").parent.glob(f"{m}__*.json"))
+            }
+            for m in MARKETS
+        }
+        (RESULTS / "costs.json").write_text(json.dumps(costs, indent=1) + "\n")
     (RESULTS / f"{period}.json").write_text(json.dumps(result, indent=1) + "\n")
     return result
