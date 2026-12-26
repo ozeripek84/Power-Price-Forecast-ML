@@ -4,6 +4,8 @@ An independent portfolio project with public data. It is not a system or the dat
 
 Electricity in Europe is sold a day ahead: at noon the bids for every hour of tomorrow close. A forecast is only useful if it uses what was public **before noon**, yet the grid operators' wind and solar forecasts, a usual input, may by EU rule arrive as late as 18:00. Under a strict noon rule, for Germany and Belgium: does a ready-made time-series model beat models trained on the market itself, and is its band of uncertainty right?
 
+**[Walkthrough notebook](walkthrough.ipynb)**: the story with its charts, run from top to bottom on GitHub Actions. To open it yourself: `uv run --with jupyterlab jupyter lab walkthrough.ipynb`.
+
 **The ready-made model wins, and I had expected the opposite.** Chronos-3 was never trained on this market. It misses the German price by 13.41 EUR/MWh on average, boosted trees by 15.78 and LEAR, the usual yardstick, by 17.81. Belgium gives the same order. It is ahead of the trees in 13 of 13 months in Germany and in 12 of 13 in Belgium. But it needs the same inputs: on prices alone its error is 21.28, worse than both trained models with theirs.
 
 **Its band is nearly right, too.** A band that promises 80% of the hours holds 78% of them; that of the trees only 56%. A simple correction repairs both.
