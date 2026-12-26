@@ -17,6 +17,8 @@ jobs:
           enable-cache: false
       - run: uv sync --frozen
       - run: uv run --frozen --with nbconvert --with ipykernel jupyter nbconvert --to notebook --execute walkthrough.ipynb --output done.ipynb
+      - name: The executed copy stays under 1.5 MB
+        run: test "$(stat -c %s done.ipynb)" -lt 1500000
       - uses: actions/upload-artifact@v4
         with:
           name: walkthrough
