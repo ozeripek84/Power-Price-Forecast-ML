@@ -14,6 +14,7 @@ from .config import RESULTS, ROOT
 
 PAGES = {
     ROOT / "docs" / "README.template.md": ROOT / "README.md",
+    ROOT / "docs" / "RESULTS.template.md": ROOT / "docs" / "RESULTS.md",
     ROOT / "docs" / "MODEL_CARD.template.md": ROOT / "docs" / "MODEL_CARD.md",
 }
 NAMES = {
@@ -42,6 +43,7 @@ ALL = [k for k in NAMES if k != "lear/evening"]
 
 def results() -> dict:
     r = {p.stem: json.loads(p.read_text()) for p in RESULTS.glob("*.json")}
+    r["trials"] = len(json.loads((RESULTS / "tuning" / "gbm.json").read_text()))
     r["controls"] = {p.stem: json.loads(p.read_text()) for p in (RESULTS / "controls").glob("*.json")}
     return r
 
@@ -63,8 +65,8 @@ def bold_best(rows: list[list[str]], column: int, lowest: bool = True) -> None:
             r[column] = f"**{r[column]}**"
 
 
-def table_main(r: dict, keys=tuple(MAIN)) -> str:
-    de, be = r["test"]["de"], r["test"]["be"]
+def table_main(r: dict, keys=tuple(MAIN), period: str = "test") -> str:
+    de, be = r[period]["de"], r[period]["be"]
     rows = []
     for k in keys:
         a, b = de["models"][k], be["models"][k]
@@ -80,6 +82,27 @@ def table_main(r: dict, keys=tuple(MAIN)) -> str:
 
 def table_all(r: dict) -> str:
     return table_main(r, tuple(ALL))
+
+
+def table_crisis(r: dict) -> str:
+    c = r["crisis"]["de"]
+    names = NAMES | {"gbm/prices": "Boosted trees", "lear/prices": "LEAR"}
+    names |= {"chronos3-small/prices": "Chronos-3 small, prices and demand"}
+    rows = []
+    for k in (
+        "naive/none",
+        "lear/prices",
+        "gbm/prices",
+        "chronos2/none",
+        "chronos3-small/none",
+        "chronos3-small/prices",
+    ):
+        m = c["models"][k]
+        rows.append([names[k], f"{m['mae']:.1f}", pct(m["coverage"]), pct(m["coverage_fixed"])])
+    bold_best(rows, 1)
+    return grid(
+        ["2022, mean price " + f"{c['mean_price']:.0f}", "Error", "In band", "In band, corrected"], rows
+    )
 
 
 def table_tests(r: dict, market: str) -> str:
@@ -257,6 +280,8 @@ def table_costs(r: dict) -> str:
 TABLES = {
     "main": table_main,
     "all": table_all,
+    "validation": lambda r: table_main(r, tuple(ALL), "validation"),
+    "crisis": table_crisis,
     "tests_de": lambda r: table_tests(r, "de"),
     "tests_be": lambda r: table_tests(r, "be"),
     "evening": table_evening,

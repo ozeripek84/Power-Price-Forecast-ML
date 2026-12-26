@@ -41,7 +41,14 @@ def finished(tables, tmp_path_factory):
     (tmp_path / "controls").mkdir()
     for name, keys in controls.items():
         (tmp_path / "controls" / f"{name}.json").write_text(json.dumps({k: 10.0 for k in keys.split()}))
-    yield evaluate.evaluate(tables, "test")
+    result = evaluate.evaluate(tables, "test")
+    some = result["de"]["models"]["gbm/gate"]
+    stress = {f"{model}/{info}": some for model, info in backtest.STRESS}
+    (tmp_path / "crisis.json").write_text(json.dumps({"de": {"mean_price": 235.0, "models": stress}}))
+    (tmp_path / "validation.json").write_text(json.dumps(result))
+    (tmp_path / "tuning").mkdir()
+    (tmp_path / "tuning" / "gbm.json").write_text("[]")
+    yield result
     monkeypatch.undo()
 
 

@@ -420,6 +420,50 @@
      0.7811,
      0.8837
     ]
+   },
+   "average-local/gate": {
+    "mae": 11.7213,
+    "rmae": 0.3888,
+    "crps": 9.4118,
+    "coverage": 0.741,
+    "width": 32.848,
+    "calibration_error": 0.0206,
+    "crps_fixed": 9.4222,
+    "coverage_fixed": 0.8116,
+    "width_fixed": 39.0756,
+    "reliability": [
+     0.1192,
+     0.2163,
+     0.3124,
+     0.3964,
+     0.4898,
+     0.5747,
+     0.676,
+     0.7662,
+     0.8599
+    ]
+   },
+   "average-local/evening": {
+    "mae": 10.7787,
+    "rmae": 0.3575,
+    "crps": 8.6945,
+    "coverage": 0.7447,
+    "width": 30.3653,
+    "calibration_error": 0.0189,
+    "crps_fixed": 8.7071,
+    "coverage_fixed": 0.8138,
+    "width_fixed": 36.6155,
+    "reliability": [
+     0.116,
+     0.2083,
+     0.3027,
+     0.3971,
+     0.4908,
+     0.575,
+     0.6692,
+     0.7641,
+     0.8605
+    ]
    }
   },
   "tests": {
@@ -545,7 +589,9 @@
     "average-2/gate": 11.73,
     "average-2/evening": 11.17,
     "average-3/gate": 12.41,
-    "average-3/evening": 12.58
+    "average-3/evening": 12.58,
+    "average-local/gate": 13.56,
+    "average-local/evening": 13.8
    },
    "price spikes (above twice the usual high)": {
     "share": 0.0075,
@@ -567,7 +613,9 @@
     "average-2/gate": 112.95,
     "average-2/evening": 110.13,
     "average-3/gate": 113.13,
-    "average-3/evening": 107.49
+    "average-3/evening": 107.49,
+    "average-local/gate": 120.88,
+    "average-local/evening": 114.47
    },
    "public holidays": {
     "share": 0.0245,
@@ -589,7 +637,9 @@
     "average-2/gate": 11.61,
     "average-2/evening": 10.86,
     "average-3/gate": 11.23,
-    "average-3/evening": 10.76
+    "average-3/evening": 10.76,
+    "average-local/gate": 11.03,
+    "average-local/evening": 10.9
    },
    "weekends": {
     "share": 0.2857,
@@ -611,7 +661,9 @@
     "average-2/gate": 10.1,
     "average-2/evening": 9.36,
     "average-3/gate": 10.31,
-    "average-3/evening": 9.72
+    "average-3/evening": 9.72,
+    "average-local/gate": 10.88,
+    "average-local/evening": 10.25
    },
    "dark and still days (top 10% residual load)": {
     "share": 0.102,
@@ -633,7 +685,9 @@
     "average-2/gate": 12.48,
     "average-2/evening": 11.25,
     "average-3/gate": 12.7,
-    "average-3/evening": 11.24
+    "average-3/evening": 11.24,
+    "average-local/gate": 13.83,
+    "average-local/evening": 12.14
    },
    "all hours": {
     "share": 1.0,
@@ -655,7 +709,9 @@
     "average-2/gate": 10.8,
     "average-2/evening": 9.75,
     "average-3/gate": 11.05,
-    "average-3/evening": 10.09
+    "average-3/evening": 10.09,
+    "average-local/gate": 11.72,
+    "average-local/evening": 10.78
    }
   },
   "battery": {
@@ -679,7 +735,9 @@
     "average-2/gate": 0.978,
     "average-2/evening": 0.9851,
     "average-3/gate": 0.9766,
-    "average-3/evening": 0.9848
+    "average-3/evening": 0.9848,
+    "average-local/gate": 0.9751,
+    "average-local/evening": 0.9803
    }
   },
   "months": {
@@ -1069,6 +1127,50 @@
      0.9252
     ]
    },
+   "chronos3-small/evening": {
+    "mae": 11.0811,
+    "rmae": 0.3956,
+    "crps": 8.7734,
+    "coverage": 0.8002,
+    "width": 34.1119,
+    "calibration_error": 0.0169,
+    "crps_fixed": 8.7881,
+    "coverage_fixed": 0.8257,
+    "width_fixed": 36.7128,
+    "reliability": [
+     0.0944,
+     0.1816,
+     0.2799,
+     0.3736,
+     0.4743,
+     0.5787,
+     0.6813,
+     0.7898,
+     0.8942
+    ]
+   },
+   "chronos3-small/evening_both": {
+    "mae": 10.5992,
+    "rmae": 0.3784,
+    "crps": 8.4172,
+    "coverage": 0.8056,
+    "width": 32.7891,
+    "calibration_error": 0.0198,
+    "crps_fixed": 8.4319,
+    "coverage_fixed": 0.8248,
+    "width_fixed": 34.9619,
+    "reliability": [
+     0.0895,
+     0.1772,
+     0.2731,
+     0.3687,
+     0.4741,
+     0.5762,
+     0.6833,
+     0.7845,
+     0.8949
+    ]
+   },
    "chronos3-small/gate": {
     "mae": 11.0688,
     "rmae": 0.3952,
@@ -1333,6 +1435,28 @@
      0.8697
     ]
    },
+   "average-2/evening": {
+    "mae": 10.7282,
+    "rmae": 0.383,
+    "crps": 8.597,
+    "coverage": 0.7393,
+    "width": 29.1366,
+    "calibration_error": 0.0226,
+    "crps_fixed": 8.6011,
+    "coverage_fixed": 0.8282,
+    "width_fixed": 36.5006,
+    "reliability": [
+     0.1264,
+     0.2197,
+     0.3097,
+     0.3939,
+     0.4849,
+     0.5724,
+     0.6689,
+     0.7668,
+     0.8656
+    ]
+   },
    "average-3/gate": {
     "mae": 10.9442,
     "rmae": 0.3907,
@@ -1354,6 +1478,72 @@
      0.7745,
      0.8799
     ]
+   },
+   "average-3/evening": {
+    "mae": 10.9619,
+    "rmae": 0.3913,
+    "crps": 8.7624,
+    "coverage": 0.7781,
+    "width": 32.2946,
+    "calibration_error": 0.0211,
+    "crps_fixed": 8.7812,
+    "coverage_fixed": 0.8182,
+    "width_fixed": 36.6067,
+    "reliability": [
+     0.1009,
+     0.1876,
+     0.2786,
+     0.3716,
+     0.4724,
+     0.5682,
+     0.6782,
+     0.7757,
+     0.8787
+    ]
+   },
+   "average-local/gate": {
+    "mae": 11.4042,
+    "rmae": 0.4071,
+    "crps": 9.2047,
+    "coverage": 0.7345,
+    "width": 31.3397,
+    "calibration_error": 0.0274,
+    "crps_fixed": 9.2105,
+    "coverage_fixed": 0.8119,
+    "width_fixed": 38.1981,
+    "reliability": [
+     0.119,
+     0.2061,
+     0.2893,
+     0.3808,
+     0.4723,
+     0.5663,
+     0.6656,
+     0.7512,
+     0.8534
+    ]
+   },
+   "average-local/evening": {
+    "mae": 11.4297,
+    "rmae": 0.4081,
+    "crps": 9.217,
+    "coverage": 0.7393,
+    "width": 31.3859,
+    "calibration_error": 0.0264,
+    "crps_fixed": 9.2245,
+    "coverage_fixed": 0.8102,
+    "width_fixed": 38.3466,
+    "reliability": [
+     0.1158,
+     0.2049,
+     0.2881,
+     0.3823,
+     0.4707,
+     0.5682,
+     0.6633,
+     0.7551,
+     0.8551
+    ]
    }
   },
   "tests": {
@@ -1365,7 +1555,7 @@
     "high": 0.103,
     "percent": -2.77,
     "p": 0.12968,
-    "p_holm": 0.38904
+    "p_holm": 0.51871
    },
    "ready-made model against LEAR": {
     "a": "chronos3-small/gate",
@@ -1435,7 +1625,7 @@
     "high": 0.162,
     "percent": 0.49,
     "p": 0.30096,
-    "p_holm": 0.60191
+    "p_holm": 0.90287
    },
    "evening forecast, LEAR": {
     "a": "lear/evening",
@@ -1445,7 +1635,17 @@
     "high": 0.085,
     "percent": 0.09,
     "p": 0.7231,
-    "p_holm": 0.7231
+    "p_holm": 1.0
+   },
+   "evening forecast, ready-made model": {
+    "a": "chronos3-small/evening",
+    "b": "chronos3-small/gate",
+    "diff": 0.012,
+    "low": -0.075,
+    "high": 0.085,
+    "percent": 0.11,
+    "p": 0.7617,
+    "p_holm": 1.0
    }
   },
   "hard": {
@@ -1457,6 +1657,8 @@
     "chronos2/none": 22.88,
     "chronos3-mini/gate": 16.46,
     "chronos3-mini/none": 24.08,
+    "chronos3-small/evening": 15.83,
+    "chronos3-small/evening_both": 15.12,
     "chronos3-small/gate": 15.77,
     "chronos3-small/none": 22.88,
     "gbm/evening": 15.32,
@@ -1469,7 +1671,11 @@
     "lear/prices": 26.3,
     "naive/none": 43.41,
     "average-2/gate": 14.47,
-    "average-3/gate": 14.8
+    "average-2/evening": 14.57,
+    "average-3/gate": 14.8,
+    "average-3/evening": 14.82,
+    "average-local/gate": 15.43,
+    "average-local/evening": 15.48
    },
    "price spikes (above twice the usual high)": {
     "share": 0.0032,
@@ -1479,6 +1685,8 @@
     "chronos2/none": 124.49,
     "chronos3-mini/gate": 117.28,
     "chronos3-mini/none": 137.5,
+    "chronos3-small/evening": 119.27,
+    "chronos3-small/evening_both": 119.86,
     "chronos3-small/gate": 118.64,
     "chronos3-small/none": 129.34,
     "gbm/evening": 136.43,
@@ -1491,7 +1699,11 @@
     "lear/prices": 137.45,
     "naive/none": 146.35,
     "average-2/gate": 127.25,
-    "average-3/gate": 124.46
+    "average-2/evening": 127.85,
+    "average-3/gate": 124.46,
+    "average-3/evening": 125.56,
+    "average-local/gate": 127.37,
+    "average-local/evening": 128.7
    },
    "public holidays": {
     "share": 0.0327,
@@ -1501,6 +1713,8 @@
     "chronos2/none": 24.2,
     "chronos3-mini/gate": 17.71,
     "chronos3-mini/none": 23.54,
+    "chronos3-small/evening": 16.89,
+    "chronos3-small/evening_both": 15.65,
     "chronos3-small/gate": 16.72,
     "chronos3-small/none": 23.23,
     "gbm/evening": 15.09,
@@ -1513,7 +1727,11 @@
     "lear/prices": 18.96,
     "naive/none": 27.67,
     "average-2/gate": 14.56,
-    "average-3/gate": 14.47
+    "average-2/evening": 15.12,
+    "average-3/gate": 14.47,
+    "average-3/evening": 14.8,
+    "average-local/gate": 14.35,
+    "average-local/evening": 14.56
    },
    "weekends": {
     "share": 0.2857,
@@ -1523,6 +1741,8 @@
     "chronos2/none": 16.63,
     "chronos3-mini/gate": 11.89,
     "chronos3-mini/none": 15.79,
+    "chronos3-small/evening": 11.35,
+    "chronos3-small/evening_both": 10.82,
     "chronos3-small/gate": 11.38,
     "chronos3-small/none": 15.48,
     "gbm/evening": 11.55,
@@ -1535,7 +1755,11 @@
     "lear/prices": 16.67,
     "naive/none": 30.09,
     "average-2/gate": 10.82,
-    "average-3/gate": 11.07
+    "average-2/evening": 10.85,
+    "average-3/gate": 11.07,
+    "average-3/evening": 11.07,
+    "average-local/gate": 11.48,
+    "average-local/evening": 11.5
    },
    "dark and still days (top 10% residual load)": {
     "share": 0.102,
@@ -1545,6 +1769,8 @@
     "chronos2/none": 12.05,
     "chronos3-mini/gate": 8.29,
     "chronos3-mini/none": 10.62,
+    "chronos3-small/evening": 7.94,
+    "chronos3-small/evening_both": 7.55,
     "chronos3-small/gate": 7.96,
     "chronos3-small/none": 10.41,
     "gbm/evening": 8.83,
@@ -1557,7 +1783,11 @@
     "lear/prices": 13.38,
     "naive/none": 27.24,
     "average-2/gate": 7.84,
-    "average-3/gate": 7.95
+    "average-2/evening": 7.96,
+    "average-3/gate": 7.95,
+    "average-3/evening": 8.04,
+    "average-local/gate": 8.39,
+    "average-local/evening": 8.57
    },
    "all hours": {
     "share": 1.0,
@@ -1567,6 +1797,8 @@
     "chronos2/none": 15.91,
     "chronos3-mini/gate": 11.44,
     "chronos3-mini/none": 15.41,
+    "chronos3-small/evening": 11.08,
+    "chronos3-small/evening_both": 10.6,
     "chronos3-small/gate": 11.07,
     "chronos3-small/none": 15.03,
     "gbm/evening": 11.44,
@@ -1579,7 +1811,11 @@
     "lear/prices": 16.34,
     "naive/none": 28.01,
     "average-2/gate": 10.69,
-    "average-3/gate": 10.94
+    "average-2/evening": 10.73,
+    "average-3/gate": 10.94,
+    "average-3/evening": 10.96,
+    "average-local/gate": 11.4,
+    "average-local/evening": 11.43
    }
   },
   "battery": {
@@ -1591,6 +1827,8 @@
     "chronos2/none": 0.9457,
     "chronos3-mini/gate": 0.9638,
     "chronos3-mini/none": 0.9509,
+    "chronos3-small/evening": 0.9632,
+    "chronos3-small/evening_both": 0.9699,
     "chronos3-small/gate": 0.9623,
     "chronos3-small/none": 0.9507,
     "gbm/evening": 0.9406,
@@ -1603,7 +1841,11 @@
     "lear/prices": 0.9395,
     "naive/none": 0.8771,
     "average-2/gate": 0.9665,
-    "average-3/gate": 0.9681
+    "average-2/evening": 0.9679,
+    "average-3/gate": 0.9681,
+    "average-3/evening": 0.9687,
+    "average-local/gate": 0.9675,
+    "average-local/evening": 0.9697
    }
   },
   "months": {
