@@ -201,6 +201,7 @@ One run again, with the settings that were frozen: `uv sync --extra foundation`,
 - The archive holds one demand forecast per day. The EU rule wants it two hours before the gate, but allows later updates; the archive does not say whether a value was updated.
 - Chronos-3 ends its training data on 15 January 2025, says its publisher, before the test. That cannot be checked from outside.
 - The Belgian operator notes gaps between its offshore wind values and the later meter readings for 2018 to 2023. They lie before the data used here.
+- The final test has no random forest. In the development months a plain one was level with the tuned LightGBM ([notebook](walkthrough.ipynb), part 7). So "trained models" here means LEAR and LightGBM, and the lead of the ready-made model over a random forest was not measured.
 - The battery takes the price as given and has no costs of its own. It ranks forecasts; it is not a business case.
 
 ## Data and sources
