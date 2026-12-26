@@ -16,3 +16,15 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest -q
+      - run: uv run powerprice report --check
+      - name: The check must turn red when one number is changed by hand
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          p = pathlib.Path("results/test.json")
+          r = json.loads(p.read_text())
+          r["de"]["models"]["gbm/gate"]["mae"] += 0.01
+          p.write_text(json.dumps(r))
+          PY
+          if uv run powerprice report --check; then echo "the check saw nothing"; exit 1; fi
+          git checkout results/test.json

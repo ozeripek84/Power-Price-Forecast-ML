@@ -1,0 +1,2670 @@
+{
+ "de": {
+  "days": 395,
+  "mean_price": 120.84,
+  "models": {
+   "chronos2/evening": {
+    "mae": 13.3329,
+    "rmae": 0.3115,
+    "crps": 10.6226,
+    "coverage": 0.7462,
+    "width": 36.4246,
+    "calibration_error": 0.0233,
+    "crps_fixed": 10.6158,
+    "coverage_fixed": 0.8092,
+    "width_fixed": 42.2872,
+    "reliability": [
+     0.1204,
+     0.2273,
+     0.3198,
+     0.4055,
+     0.4968,
+     0.5744,
+     0.6649,
+     0.7611,
+     0.8664
+    ]
+   },
+   "chronos2/gate": {
+    "mae": 14.6448,
+    "rmae": 0.3422,
+    "crps": 11.6425,
+    "coverage": 0.7495,
+    "width": 41.3131,
+    "calibration_error": 0.0199,
+    "crps_fixed": 11.6425,
+    "coverage_fixed": 0.8136,
+    "width_fixed": 47.9371,
+    "reliability": [
+     0.1187,
+     0.2245,
+     0.3179,
+     0.4066,
+     0.4955,
+     0.5831,
+     0.671,
+     0.7713,
+     0.8679
+    ]
+   },
+   "chronos2/none": {
+    "mae": 22.4464,
+    "rmae": 0.5245,
+    "crps": 17.9071,
+    "coverage": 0.7301,
+    "width": 60.9104,
+    "calibration_error": 0.0333,
+    "crps_fixed": 17.901,
+    "coverage_fixed": 0.8108,
+    "width_fixed": 72.5118,
+    "reliability": [
+     0.1164,
+     0.218,
+     0.3044,
+     0.3883,
+     0.4749,
+     0.5508,
+     0.6398,
+     0.7392,
+     0.8464
+    ]
+   },
+   "chronos3-mini/gate": {
+    "mae": 13.8522,
+    "rmae": 0.3237,
+    "crps": 10.9982,
+    "coverage": 0.782,
+    "width": 40.4431,
+    "calibration_error": 0.0087,
+    "crps_fixed": 11.0016,
+    "coverage_fixed": 0.8137,
+    "width_fixed": 44.343,
+    "reliability": [
+     0.1113,
+     0.213,
+     0.3033,
+     0.3934,
+     0.4917,
+     0.596,
+     0.6882,
+     0.7872,
+     0.893
+    ]
+   },
+   "chronos3-mini/none": {
+    "mae": 21.5632,
+    "rmae": 0.5038,
+    "crps": 17.2882,
+    "coverage": 0.8159,
+    "width": 72.049,
+    "calibration_error": 0.0239,
+    "crps_fixed": 17.2861,
+    "coverage_fixed": 0.8137,
+    "width_fixed": 70.7122,
+    "reliability": [
+     0.0814,
+     0.1804,
+     0.2748,
+     0.3645,
+     0.4678,
+     0.57,
+     0.6687,
+     0.7801,
+     0.8972
+    ]
+   },
+   "chronos3-small/evening": {
+    "mae": 12.0521,
+    "rmae": 0.2816,
+    "crps": 9.481,
+    "coverage": 0.7844,
+    "width": 36.598,
+    "calibration_error": 0.0157,
+    "crps_fixed": 9.4827,
+    "coverage_fixed": 0.8155,
+    "width_fixed": 38.5491,
+    "reliability": [
+     0.0979,
+     0.1968,
+     0.2924,
+     0.3896,
+     0.4772,
+     0.5753,
+     0.673,
+     0.7747,
+     0.882
+    ]
+   },
+   "chronos3-small/gate": {
+    "mae": 13.4083,
+    "rmae": 0.3133,
+    "crps": 10.5651,
+    "coverage": 0.775,
+    "width": 40.4491,
+    "calibration_error": 0.0142,
+    "crps_fixed": 10.5676,
+    "coverage_fixed": 0.8127,
+    "width_fixed": 43.269,
+    "reliability": [
+     0.1042,
+     0.2066,
+     0.3023,
+     0.3918,
+     0.482,
+     0.5808,
+     0.6774,
+     0.7746,
+     0.8789
+    ]
+   },
+   "chronos3-small/none": {
+    "mae": 21.2773,
+    "rmae": 0.4971,
+    "crps": 16.9537,
+    "coverage": 0.7957,
+    "width": 65.8728,
+    "calibration_error": 0.01,
+    "crps_fixed": 16.9665,
+    "coverage_fixed": 0.8173,
+    "width_fixed": 68.2102,
+    "reliability": [
+     0.0991,
+     0.1989,
+     0.2962,
+     0.3844,
+     0.4815,
+     0.5851,
+     0.6835,
+     0.787,
+     0.8946
+    ]
+   },
+   "gbm@alarm/gate": {
+    "mae": 18.0405,
+    "rmae": 0.4215,
+    "crps": 14.8735,
+    "coverage": 0.5376,
+    "width": 35.7698,
+    "calibration_error": 0.0936,
+    "crps_fixed": 14.6437,
+    "coverage_fixed": 0.8008,
+    "width_fixed": 57.3445,
+    "reliability": [
+     0.1936,
+     0.2694,
+     0.3333,
+     0.3886,
+     0.4488,
+     0.5026,
+     0.5558,
+     0.6272,
+     0.7311
+    ]
+   },
+   "gbm@monthly/gate": {
+    "mae": 18.7349,
+    "rmae": 0.4377,
+    "crps": 15.4212,
+    "coverage": 0.5013,
+    "width": 34.3364,
+    "calibration_error": 0.1138,
+    "crps_fixed": 15.1066,
+    "coverage_fixed": 0.7941,
+    "width_fixed": 58.1269,
+    "reliability": [
+     0.1928,
+     0.2651,
+     0.3207,
+     0.3636,
+     0.4173,
+     0.4664,
+     0.5201,
+     0.5931,
+     0.6941
+    ]
+   },
+   "gbm@never/gate": {
+    "mae": 35.1006,
+    "rmae": 0.8201,
+    "crps": 31.0598,
+    "coverage": 0.332,
+    "width": 31.7621,
+    "calibration_error": 0.2527,
+    "crps_fixed": 28.7329,
+    "coverage_fixed": 0.721,
+    "width_fixed": 84.2884,
+    "reliability": [
+     0.1035,
+     0.1385,
+     0.173,
+     0.2016,
+     0.2357,
+     0.269,
+     0.3118,
+     0.3638,
+     0.4354
+    ]
+   },
+   "gbm@weekly/gate": {
+    "mae": 17.0203,
+    "rmae": 0.3977,
+    "crps": 14.0011,
+    "coverage": 0.5408,
+    "width": 34.1961,
+    "calibration_error": 0.0887,
+    "crps_fixed": 13.7884,
+    "coverage_fixed": 0.8012,
+    "width_fixed": 54.832,
+    "reliability": [
+     0.2025,
+     0.2816,
+     0.3504,
+     0.4043,
+     0.4641,
+     0.5145,
+     0.5717,
+     0.6469,
+     0.7434
+    ]
+   },
+   "gbm/evening": {
+    "mae": 14.2035,
+    "rmae": 0.3319,
+    "crps": 11.7585,
+    "coverage": 0.5593,
+    "width": 30.6042,
+    "calibration_error": 0.0832,
+    "crps_fixed": 11.6043,
+    "coverage_fixed": 0.8069,
+    "width_fixed": 46.9107,
+    "reliability": [
+     0.1925,
+     0.2764,
+     0.3391,
+     0.3975,
+     0.4577,
+     0.5167,
+     0.5805,
+     0.6553,
+     0.7514
+    ]
+   },
+   "gbm/gate": {
+    "mae": 15.7831,
+    "rmae": 0.3688,
+    "crps": 12.9884,
+    "coverage": 0.5552,
+    "width": 33.3606,
+    "calibration_error": 0.0817,
+    "crps_fixed": 12.815,
+    "coverage_fixed": 0.8053,
+    "width_fixed": 51.0659,
+    "reliability": [
+     0.2042,
+     0.2887,
+     0.3552,
+     0.4175,
+     0.4765,
+     0.5336,
+     0.5966,
+     0.6643,
+     0.7592
+    ]
+   },
+   "gbm/prices": {
+    "mae": 24.9881,
+    "rmae": 0.5838,
+    "crps": 20.8066,
+    "coverage": 0.5186,
+    "width": 47.0491,
+    "calibration_error": 0.0924,
+    "crps_fixed": 20.4051,
+    "coverage_fixed": 0.8124,
+    "width_fixed": 82.8452,
+    "reliability": [
+     0.2366,
+     0.3186,
+     0.3792,
+     0.4345,
+     0.4887,
+     0.5407,
+     0.5955,
+     0.657,
+     0.7551
+    ]
+   },
+   "lear/evening": {
+    "mae": 16.9826,
+    "rmae": 0.3968,
+    "crps": 13.6721,
+    "coverage": 0.718,
+    "width": 45.1746,
+    "calibration_error": 0.0514,
+    "crps_fixed": 13.6534,
+    "coverage_fixed": 0.8,
+    "width_fixed": 56.2845,
+    "reliability": [
+     0.1078,
+     0.1914,
+     0.2769,
+     0.3605,
+     0.4416,
+     0.5242,
+     0.6112,
+     0.7137,
+     0.8258
+    ]
+   },
+   "lear/gate": {
+    "mae": 17.8062,
+    "rmae": 0.416,
+    "crps": 14.2994,
+    "coverage": 0.7148,
+    "width": 47.8551,
+    "calibration_error": 0.0503,
+    "crps_fixed": 14.2787,
+    "coverage_fixed": 0.8001,
+    "width_fixed": 59.4048,
+    "reliability": [
+     0.1129,
+     0.1969,
+     0.2773,
+     0.36,
+     0.4457,
+     0.5292,
+     0.6114,
+     0.7117,
+     0.8276
+    ]
+   },
+   "lear/prices": {
+    "mae": 23.7342,
+    "rmae": 0.5545,
+    "crps": 19.1397,
+    "coverage": 0.706,
+    "width": 62.9494,
+    "calibration_error": 0.053,
+    "crps_fixed": 19.1017,
+    "coverage_fixed": 0.7958,
+    "width_fixed": 79.2641,
+    "reliability": [
+     0.1123,
+     0.1953,
+     0.2792,
+     0.367,
+     0.4402,
+     0.5215,
+     0.6079,
+     0.7057,
+     0.8184
+    ]
+   },
+   "naive/none": {
+    "mae": 42.7992,
+    "rmae": 1.0,
+    "crps": 35.5846,
+    "coverage": 0.7459,
+    "width": 128.8151,
+    "calibration_error": 0.0214,
+    "crps_fixed": 35.7139,
+    "coverage_fixed": 0.7907,
+    "width_fixed": 159.5014,
+    "reliability": [
+     0.1227,
+     0.2122,
+     0.2944,
+     0.3827,
+     0.4773,
+     0.5778,
+     0.6737,
+     0.7677,
+     0.8686
+    ]
+   },
+   "average-2/gate": {
+    "mae": 13.773,
+    "rmae": 0.3218,
+    "crps": 10.9786,
+    "coverage": 0.7092,
+    "width": 36.9048,
+    "calibration_error": 0.035,
+    "crps_fixed": 10.9648,
+    "coverage_fixed": 0.8084,
+    "width_fixed": 44.6964,
+    "reliability": [
+     0.1315,
+     0.2276,
+     0.3142,
+     0.3986,
+     0.4776,
+     0.5605,
+     0.6459,
+     0.7353,
+     0.8407
+    ]
+   },
+   "average-2/evening": {
+    "mae": 12.378,
+    "rmae": 0.2892,
+    "crps": 9.8802,
+    "coverage": 0.7147,
+    "width": 33.6011,
+    "calibration_error": 0.0378,
+    "crps_fixed": 9.8695,
+    "coverage_fixed": 0.8116,
+    "width_fixed": 40.2615,
+    "reliability": [
+     0.1235,
+     0.2175,
+     0.3084,
+     0.389,
+     0.4667,
+     0.5523,
+     0.6346,
+     0.7286,
+     0.8381
+    ]
+   },
+   "average-3/gate": {
+    "mae": 14.0178,
+    "rmae": 0.3275,
+    "crps": 11.1301,
+    "coverage": 0.7569,
+    "width": 40.5549,
+    "calibration_error": 0.0338,
+    "crps_fixed": 11.1413,
+    "coverage_fixed": 0.8095,
+    "width_fixed": 46.2604,
+    "reliability": [
+     0.0981,
+     0.1896,
+     0.2828,
+     0.3777,
+     0.4626,
+     0.5496,
+     0.6415,
+     0.7393,
+     0.8549
+    ]
+   },
+   "average-3/evening": {
+    "mae": 12.7682,
+    "rmae": 0.2983,
+    "crps": 10.1718,
+    "coverage": 0.7624,
+    "width": 37.4589,
+    "calibration_error": 0.0393,
+    "crps_fixed": 10.1798,
+    "coverage_fixed": 0.8128,
+    "width_fixed": 42.0617,
+    "reliability": [
+     0.0896,
+     0.1849,
+     0.2773,
+     0.3639,
+     0.4515,
+     0.5456,
+     0.6418,
+     0.7395,
+     0.852
+    ]
+   },
+   "average-local/gate": {
+    "mae": 15.2382,
+    "rmae": 0.356,
+    "crps": 12.226,
+    "coverage": 0.7126,
+    "width": 40.6079,
+    "calibration_error": 0.0459,
+    "crps_fixed": 12.2121,
+    "coverage_fixed": 0.807,
+    "width_fixed": 50.5647,
+    "reliability": [
+     0.112,
+     0.2037,
+     0.2935,
+     0.3768,
+     0.4569,
+     0.5326,
+     0.613,
+     0.7058,
+     0.8246
+    ]
+   },
+   "average-local/evening": {
+    "mae": 14.0144,
+    "rmae": 0.3274,
+    "crps": 11.2802,
+    "coverage": 0.7134,
+    "width": 37.8894,
+    "calibration_error": 0.0487,
+    "crps_fixed": 11.2654,
+    "coverage_fixed": 0.8117,
+    "width_fixed": 46.5626,
+    "reliability": [
+     0.1037,
+     0.196,
+     0.2825,
+     0.3692,
+     0.4464,
+     0.5277,
+     0.6132,
+     0.7135,
+     0.817
+    ]
+   }
+  },
+  "tests": {
+   "ready-made model against trained trees": {
+    "a": "chronos3-small/gate",
+    "b": "gbm/gate",
+    "diff": -2.375,
+    "low": -3.134,
+    "high": -1.643,
+    "percent": -15.05,
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   "ready-made model against LEAR": {
+    "a": "chronos3-small/gate",
+    "b": "lear/gate",
+    "diff": -4.398,
+    "low": -5.631,
+    "high": -3.221,
+    "percent": -24.7,
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   "trees against LEAR": {
+    "a": "gbm/gate",
+    "b": "lear/gate",
+    "diff": -2.023,
+    "low": -3.182,
+    "high": -0.818,
+    "percent": -11.36,
+    "p": 0.00102,
+    "p_holm": 0.00102
+   },
+   "inputs against none, ready-made model": {
+    "a": "chronos3-small/gate",
+    "b": "chronos3-small/none",
+    "diff": -7.869,
+    "low": -9.32,
+    "high": -6.467,
+    "percent": -36.98,
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   "new version against old": {
+    "a": "chronos3-small/gate",
+    "b": "chronos2/gate",
+    "diff": -1.237,
+    "low": -1.757,
+    "high": -0.742,
+    "percent": -8.44,
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   "average of two against trees": {
+    "a": "average-2/gate",
+    "b": "gbm/gate",
+    "diff": -2.01,
+    "low": -2.436,
+    "high": -1.612,
+    "percent": -12.74,
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   "average of three against LEAR": {
+    "a": "average-3/gate",
+    "b": "lear/gate",
+    "diff": -3.788,
+    "low": -4.683,
+    "high": -2.93,
+    "percent": -21.28,
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   "evening forecast, trees": {
+    "a": "gbm/evening",
+    "b": "gbm/gate",
+    "diff": -1.58,
+    "low": -2.033,
+    "high": -1.127,
+    "percent": -10.01,
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   "evening forecast, LEAR": {
+    "a": "lear/evening",
+    "b": "lear/gate",
+    "diff": -0.824,
+    "low": -1.245,
+    "high": -0.38,
+    "percent": -4.63,
+    "p": 0.00014,
+    "p_holm": 0.00028
+   },
+   "evening forecast, ready-made model": {
+    "a": "chronos3-small/evening",
+    "b": "chronos3-small/gate",
+    "diff": -1.356,
+    "low": -1.73,
+    "high": -0.996,
+    "percent": -10.11,
+    "p": 0.0,
+    "p_holm": 0.0
+   }
+  },
+  "hard": {
+   "negative prices": {
+    "share": 0.0487,
+    "chronos2/evening": 21.27,
+    "chronos2/gate": 24.18,
+    "chronos2/none": 34.64,
+    "chronos3-mini/gate": 23.26,
+    "chronos3-mini/none": 36.92,
+    "chronos3-small/evening": 19.58,
+    "chronos3-small/gate": 21.06,
+    "chronos3-small/none": 36.32,
+    "gbm@alarm/gate": 23.14,
+    "gbm@monthly/gate": 21.48,
+    "gbm@never/gate": 19.54,
+    "gbm@weekly/gate": 21.62,
+    "gbm/evening": 19.58,
+    "gbm/gate": 20.96,
+    "gbm/prices": 41.21,
+    "lear/evening": 22.56,
+    "lear/gate": 25.19,
+    "lear/prices": 38.13,
+    "naive/none": 52.39,
+    "average-2/gate": 19.27,
+    "average-2/evening": 18.21,
+    "average-3/gate": 19.54,
+    "average-3/evening": 17.61,
+    "average-local/gate": 20.4,
+    "average-local/evening": 18.35
+   },
+   "price spikes (above twice the usual high)": {
+    "share": 0.0053,
+    "chronos2/evening": 168.25,
+    "chronos2/gate": 166.17,
+    "chronos2/none": 196.9,
+    "chronos3-mini/gate": 165.72,
+    "chronos3-mini/none": 219.12,
+    "chronos3-small/evening": 145.11,
+    "chronos3-small/gate": 146.49,
+    "chronos3-small/none": 215.79,
+    "gbm@alarm/gate": 213.76,
+    "gbm@monthly/gate": 210.75,
+    "gbm@never/gate": 238.89,
+    "gbm@weekly/gate": 206.67,
+    "gbm/evening": 199.19,
+    "gbm/gate": 202.43,
+    "gbm/prices": 231.15,
+    "lear/evening": 138.53,
+    "lear/gate": 136.51,
+    "lear/prices": 213.0,
+    "naive/none": 232.21,
+    "average-2/gate": 174.46,
+    "average-2/evening": 172.15,
+    "average-3/gate": 160.71,
+    "average-3/evening": 159.93,
+    "average-local/gate": 167.81,
+    "average-local/evening": 167.34
+   },
+   "public holidays": {
+    "share": 0.0228,
+    "chronos2/evening": 21.04,
+    "chronos2/gate": 22.14,
+    "chronos2/none": 37.81,
+    "chronos3-mini/gate": 18.13,
+    "chronos3-mini/none": 35.02,
+    "chronos3-small/evening": 17.03,
+    "chronos3-small/gate": 17.42,
+    "chronos3-small/none": 35.1,
+    "gbm@alarm/gate": 20.34,
+    "gbm@monthly/gate": 19.88,
+    "gbm@never/gate": 27.01,
+    "gbm@weekly/gate": 20.22,
+    "gbm/evening": 18.39,
+    "gbm/gate": 18.74,
+    "gbm/prices": 32.76,
+    "lear/evening": 20.92,
+    "lear/gate": 21.09,
+    "lear/prices": 28.68,
+    "naive/none": 45.14,
+    "average-2/gate": 17.42,
+    "average-2/evening": 16.83,
+    "average-3/gate": 17.41,
+    "average-3/evening": 16.8,
+    "average-local/gate": 18.13,
+    "average-local/evening": 17.76
+   },
+   "weekends": {
+    "share": 0.2886,
+    "chronos2/evening": 11.68,
+    "chronos2/gate": 12.85,
+    "chronos2/none": 19.6,
+    "chronos3-mini/gate": 12.39,
+    "chronos3-mini/none": 19.32,
+    "chronos3-small/evening": 10.88,
+    "chronos3-small/gate": 11.86,
+    "chronos3-small/none": 18.97,
+    "gbm@alarm/gate": 15.86,
+    "gbm@monthly/gate": 16.16,
+    "gbm@never/gate": 28.53,
+    "gbm@weekly/gate": 14.98,
+    "gbm/evening": 12.19,
+    "gbm/gate": 13.2,
+    "gbm/prices": 22.15,
+    "lear/evening": 16.2,
+    "lear/gate": 17.29,
+    "lear/prices": 22.51,
+    "naive/none": 40.25,
+    "average-2/gate": 11.68,
+    "average-2/evening": 10.83,
+    "average-3/gate": 12.65,
+    "average-3/evening": 11.65,
+    "average-local/gate": 13.97,
+    "average-local/evening": 12.87
+   },
+   "dark and still days (top 10% residual load)": {
+    "share": 0.1013,
+    "chronos2/evening": 17.65,
+    "chronos2/gate": 18.31,
+    "chronos2/none": 25.73,
+    "chronos3-mini/gate": 17.74,
+    "chronos3-mini/none": 26.38,
+    "chronos3-small/evening": 16.85,
+    "chronos3-small/gate": 17.63,
+    "chronos3-small/none": 26.82,
+    "gbm@alarm/gate": 25.14,
+    "gbm@monthly/gate": 25.41,
+    "gbm@never/gate": 49.55,
+    "gbm@weekly/gate": 23.2,
+    "gbm/evening": 20.36,
+    "gbm/gate": 21.42,
+    "gbm/prices": 26.36,
+    "lear/evening": 19.12,
+    "lear/gate": 20.32,
+    "lear/prices": 27.66,
+    "naive/none": 44.64,
+    "average-2/gate": 18.47,
+    "average-2/evening": 17.39,
+    "average-3/gate": 17.46,
+    "average-3/evening": 16.41,
+    "average-local/gate": 18.68,
+    "average-local/evening": 17.57
+   },
+   "all hours": {
+    "share": 1.0,
+    "chronos2/evening": 13.33,
+    "chronos2/gate": 14.64,
+    "chronos2/none": 22.45,
+    "chronos3-mini/gate": 13.85,
+    "chronos3-mini/none": 21.56,
+    "chronos3-small/evening": 12.05,
+    "chronos3-small/gate": 13.41,
+    "chronos3-small/none": 21.28,
+    "gbm@alarm/gate": 18.04,
+    "gbm@monthly/gate": 18.73,
+    "gbm@never/gate": 35.1,
+    "gbm@weekly/gate": 17.02,
+    "gbm/evening": 14.2,
+    "gbm/gate": 15.78,
+    "gbm/prices": 24.99,
+    "lear/evening": 16.98,
+    "lear/gate": 17.81,
+    "lear/prices": 23.73,
+    "naive/none": 42.8,
+    "average-2/gate": 13.77,
+    "average-2/evening": 12.38,
+    "average-3/gate": 14.02,
+    "average-3/evening": 12.77,
+    "average-local/gate": 15.24,
+    "average-local/evening": 14.01
+   }
+  },
+  "battery": {
+   "perfect_eur_per_day": 247.08,
+   "share_of_perfect": {
+    "chronos2/evening": 0.97,
+    "chronos2/gate": 0.9627,
+    "chronos2/none": 0.9397,
+    "chronos3-mini/gate": 0.9662,
+    "chronos3-mini/none": 0.939,
+    "chronos3-small/evening": 0.9766,
+    "chronos3-small/gate": 0.9673,
+    "chronos3-small/none": 0.9417,
+    "gbm@alarm/gate": 0.9448,
+    "gbm@monthly/gate": 0.9416,
+    "gbm@never/gate": 0.9539,
+    "gbm@weekly/gate": 0.9487,
+    "gbm/evening": 0.963,
+    "gbm/gate": 0.9473,
+    "gbm/prices": 0.9155,
+    "lear/evening": 0.9649,
+    "lear/gate": 0.9552,
+    "lear/prices": 0.9383,
+    "naive/none": 0.8636,
+    "average-2/gate": 0.9655,
+    "average-2/evening": 0.9771,
+    "average-3/gate": 0.963,
+    "average-3/evening": 0.9773,
+    "average-local/gate": 0.961,
+    "average-local/evening": 0.9735
+   }
+  },
+  "months": {
+   "2025-11": {
+    "mean_price": 101.9,
+    "last_week_mae": 32.677,
+    "lear/gate": {
+     "mae": 12.852,
+     "rmae": 0.3933,
+     "coverage": 0.7958,
+     "coverage_fixed": 0.8556
+    },
+    "gbm/gate": {
+     "mae": 13.709,
+     "rmae": 0.4195,
+     "coverage": 0.4944,
+     "coverage_fixed": 0.7556
+    },
+    "chronos3-small/gate": {
+     "mae": 11.135,
+     "rmae": 0.3407,
+     "coverage": 0.7639,
+     "coverage_fixed": 0.7694
+    },
+    "average-3/gate": {
+     "mae": 11.597,
+     "rmae": 0.3549,
+     "coverage": 0.7583,
+     "coverage_fixed": 0.7792
+    },
+    "psi": {
+     "price": 0.839,
+     "residual load": 0.229
+    }
+   },
+   "2025-12": {
+    "mean_price": 93.5,
+    "last_week_mae": 27.598,
+    "lear/gate": {
+     "mae": 11.509,
+     "rmae": 0.417,
+     "coverage": 0.7755,
+     "coverage_fixed": 0.8212
+    },
+    "gbm/gate": {
+     "mae": 9.229,
+     "rmae": 0.3344,
+     "coverage": 0.5134,
+     "coverage_fixed": 0.8199
+    },
+    "chronos3-small/gate": {
+     "mae": 9.129,
+     "rmae": 0.3308,
+     "coverage": 0.7876,
+     "coverage_fixed": 0.8065
+    },
+    "average-3/gate": {
+     "mae": 9.155,
+     "rmae": 0.3317,
+     "coverage": 0.7796,
+     "coverage_fixed": 0.8266
+    },
+    "psi": {
+     "price": 0.997,
+     "residual load": 0.381
+    }
+   },
+   "2026-01": {
+    "mean_price": 110.1,
+    "last_week_mae": 27.36,
+    "lear/gate": {
+     "mae": 11.83,
+     "rmae": 0.4324,
+     "coverage": 0.7379,
+     "coverage_fixed": 0.797
+    },
+    "gbm/gate": {
+     "mae": 13.401,
+     "rmae": 0.4898,
+     "coverage": 0.5134,
+     "coverage_fixed": 0.8038
+    },
+    "chronos3-small/gate": {
+     "mae": 10.144,
+     "rmae": 0.3708,
+     "coverage": 0.793,
+     "coverage_fixed": 0.8347
+    },
+    "average-3/gate": {
+     "mae": 11.085,
+     "rmae": 0.4052,
+     "coverage": 0.7487,
+     "coverage_fixed": 0.793
+    },
+    "psi": {
+     "price": 0.445,
+     "residual load": 0.089
+    }
+   },
+   "2026-02": {
+    "mean_price": 96.6,
+    "last_week_mae": 21.087,
+    "lear/gate": {
+     "mae": 10.301,
+     "rmae": 0.4885,
+     "coverage": 0.7351,
+     "coverage_fixed": 0.8006
+    },
+    "gbm/gate": {
+     "mae": 9.636,
+     "rmae": 0.457,
+     "coverage": 0.5298,
+     "coverage_fixed": 0.8289
+    },
+    "chronos3-small/gate": {
+     "mae": 7.832,
+     "rmae": 0.3714,
+     "coverage": 0.7902,
+     "coverage_fixed": 0.8259
+    },
+    "average-3/gate": {
+     "mae": 8.305,
+     "rmae": 0.3939,
+     "coverage": 0.7693,
+     "coverage_fixed": 0.8185
+    },
+    "psi": {
+     "price": 0.549,
+     "residual load": 0.24
+    }
+   },
+   "2026-03": {
+    "mean_price": 99.3,
+    "last_week_mae": 44.846,
+    "lear/gate": {
+     "mae": 16.04,
+     "rmae": 0.3577,
+     "coverage": 0.582,
+     "coverage_fixed": 0.6962
+    },
+    "gbm/gate": {
+     "mae": 14.231,
+     "rmae": 0.3173,
+     "coverage": 0.5672,
+     "coverage_fixed": 0.754
+    },
+    "chronos3-small/gate": {
+     "mae": 13.914,
+     "rmae": 0.3103,
+     "coverage": 0.7366,
+     "coverage_fixed": 0.7755
+    },
+    "average-3/gate": {
+     "mae": 13.603,
+     "rmae": 0.3033,
+     "coverage": 0.6774,
+     "coverage_fixed": 0.7392
+    },
+    "psi": {
+     "price": 0.208,
+     "residual load": 0.034
+    }
+   },
+   "2026-04": {
+    "mean_price": 78.5,
+    "last_week_mae": 48.47,
+    "lear/gate": {
+     "mae": 16.478,
+     "rmae": 0.34,
+     "coverage": 0.7597,
+     "coverage_fixed": 0.8514
+    },
+    "gbm/gate": {
+     "mae": 17.235,
+     "rmae": 0.3556,
+     "coverage": 0.5431,
+     "coverage_fixed": 0.7958
+    },
+    "chronos3-small/gate": {
+     "mae": 13.71,
+     "rmae": 0.2828,
+     "coverage": 0.7847,
+     "coverage_fixed": 0.8333
+    },
+    "average-3/gate": {
+     "mae": 14.172,
+     "rmae": 0.2924,
+     "coverage": 0.7875,
+     "coverage_fixed": 0.8431
+    },
+    "psi": {
+     "price": 0.26,
+     "residual load": 0.07
+    }
+   },
+   "2026-05": {
+    "mean_price": 97.5,
+    "last_week_mae": 34.923,
+    "lear/gate": {
+     "mae": 15.492,
+     "rmae": 0.4436,
+     "coverage": 0.8145,
+     "coverage_fixed": 0.9099
+    },
+    "gbm/gate": {
+     "mae": 14.265,
+     "rmae": 0.4085,
+     "coverage": 0.5497,
+     "coverage_fixed": 0.8535
+    },
+    "chronos3-small/gate": {
+     "mae": 12.793,
+     "rmae": 0.3663,
+     "coverage": 0.8347,
+     "coverage_fixed": 0.8804
+    },
+    "average-3/gate": {
+     "mae": 13.005,
+     "rmae": 0.3724,
+     "coverage": 0.7782,
+     "coverage_fixed": 0.871
+    },
+    "psi": {
+     "price": 0.554,
+     "residual load": 0.195
+    }
+   },
+   "2026-06": {
+    "mean_price": 109.5,
+    "last_week_mae": 38.097,
+    "lear/gate": {
+     "mae": 19.123,
+     "rmae": 0.502,
+     "coverage": 0.7181,
+     "coverage_fixed": 0.7306
+    },
+    "gbm/gate": {
+     "mae": 18.054,
+     "rmae": 0.4739,
+     "coverage": 0.6194,
+     "coverage_fixed": 0.8611
+    },
+    "chronos3-small/gate": {
+     "mae": 16.344,
+     "rmae": 0.429,
+     "coverage": 0.7542,
+     "coverage_fixed": 0.7722
+    },
+    "average-3/gate": {
+     "mae": 16.238,
+     "rmae": 0.4262,
+     "coverage": 0.7639,
+     "coverage_fixed": 0.8028
+    },
+    "psi": {
+     "price": 0.309,
+     "residual load": 0.207
+    }
+   },
+   "2026-07": {
+    "mean_price": 105.4,
+    "last_week_mae": 36.515,
+    "lear/gate": {
+     "mae": 15.505,
+     "rmae": 0.4246,
+     "coverage": 0.7231,
+     "coverage_fixed": 0.7876
+    },
+    "gbm/gate": {
+     "mae": 13.417,
+     "rmae": 0.3674,
+     "coverage": 0.5484,
+     "coverage_fixed": 0.8024
+    },
+    "chronos3-small/gate": {
+     "mae": 12.011,
+     "rmae": 0.3289,
+     "coverage": 0.7742,
+     "coverage_fixed": 0.8172
+    },
+    "average-3/gate": {
+     "mae": 12.509,
+     "rmae": 0.3426,
+     "coverage": 0.7634,
+     "coverage_fixed": 0.8132
+    },
+    "psi": {
+     "price": 0.707,
+     "residual load": 0.271
+    }
+   },
+   "2026-08": {
+    "mean_price": 126.9,
+    "last_week_mae": 31.328,
+    "lear/gate": {
+     "mae": 18.705,
+     "rmae": 0.5971,
+     "coverage": 0.664,
+     "coverage_fixed": 0.7473
+    },
+    "gbm/gate": {
+     "mae": 14.001,
+     "rmae": 0.4469,
+     "coverage": 0.5981,
+     "coverage_fixed": 0.8253
+    },
+    "chronos3-small/gate": {
+     "mae": 12.222,
+     "rmae": 0.3901,
+     "coverage": 0.7876,
+     "coverage_fixed": 0.828
+    },
+    "average-3/gate": {
+     "mae": 12.952,
+     "rmae": 0.4134,
+     "coverage": 0.7715,
+     "coverage_fixed": 0.8105
+    },
+    "psi": {
+     "price": 1.525,
+     "residual load": 0.469
+    }
+   },
+   "2026-09": {
+    "mean_price": 144.8,
+    "last_week_mae": 61.579,
+    "lear/gate": {
+     "mae": 27.253,
+     "rmae": 0.4426,
+     "coverage": 0.5847,
+     "coverage_fixed": 0.7236
+    },
+    "gbm/gate": {
+     "mae": 24.39,
+     "rmae": 0.3961,
+     "coverage": 0.5847,
+     "coverage_fixed": 0.7556
+    },
+    "chronos3-small/gate": {
+     "mae": 19.216,
+     "rmae": 0.3121,
+     "coverage": 0.7653,
+     "coverage_fixed": 0.7819
+    },
+    "average-3/gate": {
+     "mae": 20.658,
+     "rmae": 0.3355,
+     "coverage": 0.7125,
+     "coverage_fixed": 0.7694
+    },
+    "psi": {
+     "price": 1.599,
+     "residual load": 0.19
+    }
+   },
+   "2026-10": {
+    "mean_price": 169.5,
+    "last_week_mae": 76.173,
+    "lear/gate": {
+     "mae": 28.51,
+     "rmae": 0.3743,
+     "coverage": 0.668,
+     "coverage_fixed": 0.828
+    },
+    "gbm/gate": {
+     "mae": 20.634,
+     "rmae": 0.2709,
+     "coverage": 0.5874,
+     "coverage_fixed": 0.8024
+    },
+    "chronos3-small/gate": {
+     "mae": 17.488,
+     "rmae": 0.2296,
+     "coverage": 0.7446,
+     "coverage_fixed": 0.8091
+    },
+    "average-3/gate": {
+     "mae": 19.45,
+     "rmae": 0.2553,
+     "coverage": 0.7406,
+     "coverage_fixed": 0.8105
+    },
+    "psi": {
+     "price": 1.926,
+     "residual load": 0.042
+    }
+   },
+   "2026-11": {
+    "mean_price": 237.2,
+    "last_week_mae": 74.984,
+    "lear/gate": {
+     "mae": 27.617,
+     "rmae": 0.3683,
+     "coverage": 0.7361,
+     "coverage_fixed": 0.8528
+    },
+    "gbm/gate": {
+     "mae": 22.944,
+     "rmae": 0.306,
+     "coverage": 0.5667,
+     "coverage_fixed": 0.8111
+    },
+    "chronos3-small/gate": {
+     "mae": 18.205,
+     "rmae": 0.2428,
+     "coverage": 0.7583,
+     "coverage_fixed": 0.8292
+    },
+    "average-3/gate": {
+     "mae": 19.333,
+     "rmae": 0.2578,
+     "coverage": 0.7903,
+     "coverage_fixed": 0.8472
+    },
+    "psi": {
+     "price": 5.544,
+     "residual load": 0.28
+    }
+   }
+  }
+ },
+ "be": {
+  "days": 395,
+  "mean_price": 118.76,
+  "models": {
+   "chronos2/evening": {
+    "mae": 14.2251,
+    "rmae": 0.3649,
+    "crps": 11.396,
+    "coverage": 0.7462,
+    "width": 38.6369,
+    "calibration_error": 0.0205,
+    "crps_fixed": 11.3895,
+    "coverage_fixed": 0.8101,
+    "width_fixed": 45.4214,
+    "reliability": [
+     0.1223,
+     0.2218,
+     0.3113,
+     0.3997,
+     0.488,
+     0.5805,
+     0.6671,
+     0.7668,
+     0.8685
+    ]
+   },
+   "chronos2/evening_both": {
+    "mae": 13.8129,
+    "rmae": 0.3543,
+    "crps": 11.1018,
+    "coverage": 0.7415,
+    "width": 37.1264,
+    "calibration_error": 0.0204,
+    "crps_fixed": 11.0937,
+    "coverage_fixed": 0.8104,
+    "width_fixed": 44.3304,
+    "reliability": [
+     0.1256,
+     0.2228,
+     0.3222,
+     0.4079,
+     0.4996,
+     0.5855,
+     0.6725,
+     0.7704,
+     0.867
+    ]
+   },
+   "chronos2/gate": {
+    "mae": 14.1408,
+    "rmae": 0.3627,
+    "crps": 11.3374,
+    "coverage": 0.7444,
+    "width": 38.2495,
+    "calibration_error": 0.0214,
+    "crps_fixed": 11.3317,
+    "coverage_fixed": 0.8103,
+    "width_fixed": 45.0524,
+    "reliability": [
+     0.1227,
+     0.2215,
+     0.3123,
+     0.3998,
+     0.4886,
+     0.5772,
+     0.6653,
+     0.7657,
+     0.867
+    ]
+   },
+   "chronos2/none": {
+    "mae": 20.5248,
+    "rmae": 0.5265,
+    "crps": 16.3963,
+    "coverage": 0.7541,
+    "width": 57.9136,
+    "calibration_error": 0.0261,
+    "crps_fixed": 16.397,
+    "coverage_fixed": 0.8107,
+    "width_fixed": 66.1376,
+    "reliability": [
+     0.109,
+     0.2092,
+     0.2968,
+     0.384,
+     0.4742,
+     0.5631,
+     0.6481,
+     0.7536,
+     0.8631
+    ]
+   },
+   "chronos3-mini/gate": {
+    "mae": 13.3434,
+    "rmae": 0.3423,
+    "crps": 10.6391,
+    "coverage": 0.7937,
+    "width": 38.5619,
+    "calibration_error": 0.008,
+    "crps_fixed": 10.6374,
+    "coverage_fixed": 0.814,
+    "width_fixed": 41.6315,
+    "reliability": [
+     0.1044,
+     0.2022,
+     0.2946,
+     0.3869,
+     0.4824,
+     0.5905,
+     0.6904,
+     0.792,
+     0.8979
+    ]
+   },
+   "chronos3-mini/none": {
+    "mae": 20.2337,
+    "rmae": 0.519,
+    "crps": 16.2339,
+    "coverage": 0.8211,
+    "width": 67.4035,
+    "calibration_error": 0.0252,
+    "crps_fixed": 16.238,
+    "coverage_fixed": 0.8115,
+    "width_fixed": 66.3787,
+    "reliability": [
+     0.0825,
+     0.182,
+     0.2737,
+     0.3638,
+     0.4574,
+     0.568,
+     0.6674,
+     0.7815,
+     0.9036
+    ]
+   },
+   "chronos3-small/evening": {
+    "mae": 13.2277,
+    "rmae": 0.3393,
+    "crps": 10.5152,
+    "coverage": 0.7847,
+    "width": 38.4217,
+    "calibration_error": 0.0158,
+    "crps_fixed": 10.5256,
+    "coverage_fixed": 0.8118,
+    "width_fixed": 41.1118,
+    "reliability": [
+     0.0997,
+     0.1938,
+     0.286,
+     0.3851,
+     0.4742,
+     0.5746,
+     0.6769,
+     0.7831,
+     0.8844
+    ]
+   },
+   "chronos3-small/evening_both": {
+    "mae": 12.9013,
+    "rmae": 0.331,
+    "crps": 10.2827,
+    "coverage": 0.7834,
+    "width": 37.2327,
+    "calibration_error": 0.0155,
+    "crps_fixed": 10.2932,
+    "coverage_fixed": 0.8117,
+    "width_fixed": 40.2891,
+    "reliability": [
+     0.0991,
+     0.1949,
+     0.293,
+     0.3825,
+     0.4771,
+     0.5782,
+     0.6768,
+     0.7766,
+     0.8822
+    ]
+   },
+   "chronos3-small/gate": {
+    "mae": 13.1108,
+    "rmae": 0.3363,
+    "crps": 10.4081,
+    "coverage": 0.7841,
+    "width": 38.2193,
+    "calibration_error": 0.016,
+    "crps_fixed": 10.4161,
+    "coverage_fixed": 0.8114,
+    "width_fixed": 40.8699,
+    "reliability": [
+     0.1008,
+     0.1915,
+     0.2897,
+     0.3844,
+     0.4747,
+     0.572,
+     0.6771,
+     0.7824,
+     0.8848
+    ]
+   },
+   "chronos3-small/none": {
+    "mae": 19.8975,
+    "rmae": 0.5104,
+    "crps": 15.9113,
+    "coverage": 0.8016,
+    "width": 62.0732,
+    "calibration_error": 0.01,
+    "crps_fixed": 15.9302,
+    "coverage_fixed": 0.812,
+    "width_fixed": 64.4206,
+    "reliability": [
+     0.0988,
+     0.1932,
+     0.2949,
+     0.3858,
+     0.4768,
+     0.5859,
+     0.6854,
+     0.7897,
+     0.9003
+    ]
+   },
+   "gbm@alarm/gate": {
+    "mae": 17.6003,
+    "rmae": 0.4515,
+    "crps": 14.6464,
+    "coverage": 0.5366,
+    "width": 32.8781,
+    "calibration_error": 0.1043,
+    "crps_fixed": 14.3983,
+    "coverage_fixed": 0.803,
+    "width_fixed": 56.0393,
+    "reliability": [
+     0.1746,
+     0.254,
+     0.3077,
+     0.3639,
+     0.4188,
+     0.4733,
+     0.53,
+     0.6009,
+     0.7111
+    ]
+   },
+   "gbm@monthly/gate": {
+    "mae": 17.6463,
+    "rmae": 0.4527,
+    "crps": 14.6083,
+    "coverage": 0.5272,
+    "width": 32.3217,
+    "calibration_error": 0.1152,
+    "crps_fixed": 14.3553,
+    "coverage_fixed": 0.8003,
+    "width_fixed": 55.2798,
+    "reliability": [
+     0.1619,
+     0.2396,
+     0.2978,
+     0.3497,
+     0.3969,
+     0.4486,
+     0.5052,
+     0.5772,
+     0.689
+    ]
+   },
+   "gbm@never/gate": {
+    "mae": 37.3222,
+    "rmae": 0.9574,
+    "crps": 33.3226,
+    "coverage": 0.3397,
+    "width": 29.9315,
+    "calibration_error": 0.2439,
+    "crps_fixed": 30.5474,
+    "coverage_fixed": 0.7138,
+    "width_fixed": 87.7495,
+    "reliability": [
+     0.1109,
+     0.1562,
+     0.1858,
+     0.2108,
+     0.2419,
+     0.2748,
+     0.323,
+     0.3729,
+     0.4504
+    ]
+   },
+   "gbm@weekly/gate": {
+    "mae": 15.9664,
+    "rmae": 0.4096,
+    "crps": 13.2201,
+    "coverage": 0.5592,
+    "width": 31.7674,
+    "calibration_error": 0.0914,
+    "crps_fixed": 13.037,
+    "coverage_fixed": 0.8036,
+    "width_fixed": 50.9814,
+    "reliability": [
+     0.1818,
+     0.2646,
+     0.3257,
+     0.3835,
+     0.4399,
+     0.495,
+     0.5556,
+     0.6343,
+     0.7407
+    ]
+   },
+   "gbm/evening": {
+    "mae": 14.7306,
+    "rmae": 0.3779,
+    "crps": 12.156,
+    "coverage": 0.5879,
+    "width": 31.8423,
+    "calibration_error": 0.0744,
+    "crps_fixed": 12.0239,
+    "coverage_fixed": 0.8079,
+    "width_fixed": 48.3021,
+    "reliability": [
+     0.1809,
+     0.2641,
+     0.3323,
+     0.3962,
+     0.4602,
+     0.5247,
+     0.5911,
+     0.6669,
+     0.7687
+    ]
+   },
+   "gbm/evening_both": {
+    "mae": 14.2927,
+    "rmae": 0.3666,
+    "crps": 11.7963,
+    "coverage": 0.5783,
+    "width": 30.6842,
+    "calibration_error": 0.0787,
+    "crps_fixed": 11.6607,
+    "coverage_fixed": 0.8073,
+    "width_fixed": 46.152,
+    "reliability": [
+     0.1831,
+     0.2634,
+     0.3268,
+     0.3876,
+     0.4523,
+     0.5146,
+     0.5852,
+     0.6641,
+     0.7612
+    ]
+   },
+   "gbm/gate": {
+    "mae": 14.6043,
+    "rmae": 0.3746,
+    "crps": 12.0822,
+    "coverage": 0.586,
+    "width": 31.4639,
+    "calibration_error": 0.0773,
+    "crps_fixed": 11.9465,
+    "coverage_fixed": 0.8065,
+    "width_fixed": 48.0974,
+    "reliability": [
+     0.1834,
+     0.2657,
+     0.333,
+     0.3962,
+     0.4559,
+     0.5165,
+     0.5845,
+     0.6638,
+     0.7692
+    ]
+   },
+   "gbm/prices": {
+    "mae": 23.3833,
+    "rmae": 0.5998,
+    "crps": 19.4274,
+    "coverage": 0.5171,
+    "width": 43.6614,
+    "calibration_error": 0.0921,
+    "crps_fixed": 19.0245,
+    "coverage_fixed": 0.8093,
+    "width_fixed": 75.9459,
+    "reliability": [
+     0.2367,
+     0.3155,
+     0.3723,
+     0.4295,
+     0.4825,
+     0.5347,
+     0.5932,
+     0.6608,
+     0.7538
+    ]
+   },
+   "lear/evening": {
+    "mae": 18.4313,
+    "rmae": 0.4728,
+    "crps": 14.8743,
+    "coverage": 0.692,
+    "width": 46.51,
+    "calibration_error": 0.0725,
+    "crps_fixed": 14.815,
+    "coverage_fixed": 0.7937,
+    "width_fixed": 60.2777,
+    "reliability": [
+     0.1088,
+     0.1885,
+     0.2628,
+     0.3365,
+     0.4142,
+     0.4969,
+     0.5801,
+     0.6771,
+     0.8005
+    ]
+   },
+   "lear/evening_both": {
+    "mae": 18.1923,
+    "rmae": 0.4667,
+    "crps": 14.7177,
+    "coverage": 0.6911,
+    "width": 46.2102,
+    "calibration_error": 0.0646,
+    "crps_fixed": 14.6676,
+    "coverage_fixed": 0.7965,
+    "width_fixed": 60.0915,
+    "reliability": [
+     0.1098,
+     0.1921,
+     0.2712,
+     0.3505,
+     0.43,
+     0.5061,
+     0.589,
+     0.689,
+     0.8007
+    ]
+   },
+   "lear/gate": {
+    "mae": 18.3774,
+    "rmae": 0.4714,
+    "crps": 14.8367,
+    "coverage": 0.6924,
+    "width": 46.4366,
+    "calibration_error": 0.0708,
+    "crps_fixed": 14.7762,
+    "coverage_fixed": 0.7915,
+    "width_fixed": 60.2727,
+    "reliability": [
+     0.1088,
+     0.1889,
+     0.2639,
+     0.3398,
+     0.4161,
+     0.4975,
+     0.5827,
+     0.6814,
+     0.8011
+    ]
+   },
+   "lear/prices": {
+    "mae": 23.4258,
+    "rmae": 0.6009,
+    "crps": 18.9077,
+    "coverage": 0.6904,
+    "width": 59.3756,
+    "calibration_error": 0.0701,
+    "crps_fixed": 18.8337,
+    "coverage_fixed": 0.7949,
+    "width_fixed": 76.2599,
+    "reliability": [
+     0.112,
+     0.1926,
+     0.2697,
+     0.3389,
+     0.4186,
+     0.4958,
+     0.582,
+     0.6818,
+     0.8022
+    ]
+   },
+   "naive/none": {
+    "mae": 38.9824,
+    "rmae": 1.0,
+    "crps": 32.2111,
+    "coverage": 0.7437,
+    "width": 113.8587,
+    "calibration_error": 0.0211,
+    "crps_fixed": 32.2691,
+    "coverage_fixed": 0.7911,
+    "width_fixed": 140.4613,
+    "reliability": [
+     0.1271,
+     0.2103,
+     0.2958,
+     0.3844,
+     0.4757,
+     0.5742,
+     0.6723,
+     0.7743,
+     0.8707
+    ]
+   },
+   "average-2/gate": {
+    "mae": 13.1326,
+    "rmae": 0.3369,
+    "crps": 10.5344,
+    "coverage": 0.7237,
+    "width": 34.8416,
+    "calibration_error": 0.036,
+    "crps_fixed": 10.5229,
+    "coverage_fixed": 0.8097,
+    "width_fixed": 41.8846,
+    "reliability": [
+     0.1244,
+     0.2128,
+     0.2988,
+     0.3846,
+     0.4639,
+     0.5476,
+     0.6353,
+     0.7348,
+     0.8481
+    ]
+   },
+   "average-2/evening": {
+    "mae": 13.2808,
+    "rmae": 0.3407,
+    "crps": 10.6418,
+    "coverage": 0.7268,
+    "width": 35.132,
+    "calibration_error": 0.0352,
+    "crps_fixed": 10.6315,
+    "coverage_fixed": 0.8085,
+    "width_fixed": 42.2055,
+    "reliability": [
+     0.1231,
+     0.2139,
+     0.3019,
+     0.3812,
+     0.4643,
+     0.5479,
+     0.6372,
+     0.7415,
+     0.8499
+    ]
+   },
+   "average-3/gate": {
+    "mae": 13.8572,
+    "rmae": 0.3555,
+    "crps": 11.0675,
+    "coverage": 0.7588,
+    "width": 38.7066,
+    "calibration_error": 0.0504,
+    "crps_fixed": 11.0776,
+    "coverage_fixed": 0.8065,
+    "width_fixed": 44.4835,
+    "reliability": [
+     0.0906,
+     0.1804,
+     0.2686,
+     0.3493,
+     0.4346,
+     0.5246,
+     0.6201,
+     0.7287,
+     0.8494
+    ]
+   },
+   "average-3/evening": {
+    "mae": 13.9724,
+    "rmae": 0.3584,
+    "crps": 11.1457,
+    "coverage": 0.7582,
+    "width": 38.9247,
+    "calibration_error": 0.0506,
+    "crps_fixed": 11.1561,
+    "coverage_fixed": 0.8064,
+    "width_fixed": 44.7778,
+    "reliability": [
+     0.0902,
+     0.1824,
+     0.2678,
+     0.3494,
+     0.4336,
+     0.5219,
+     0.6218,
+     0.7292,
+     0.8484
+    ]
+   },
+   "average-local/gate": {
+    "mae": 15.1264,
+    "rmae": 0.388,
+    "crps": 12.2172,
+    "coverage": 0.7053,
+    "width": 38.9503,
+    "calibration_error": 0.0633,
+    "crps_fixed": 12.1975,
+    "coverage_fixed": 0.8032,
+    "width_fixed": 49.6132,
+    "reliability": [
+     0.1063,
+     0.198,
+     0.2734,
+     0.3489,
+     0.4222,
+     0.503,
+     0.5901,
+     0.6899,
+     0.8116
+    ]
+   },
+   "average-local/evening": {
+    "mae": 15.2224,
+    "rmae": 0.3905,
+    "crps": 12.268,
+    "coverage": 0.7035,
+    "width": 39.1762,
+    "calibration_error": 0.0635,
+    "crps_fixed": 12.2503,
+    "coverage_fixed": 0.8056,
+    "width_fixed": 49.6632,
+    "reliability": [
+     0.1061,
+     0.1957,
+     0.2747,
+     0.3506,
+     0.4218,
+     0.5038,
+     0.5889,
+     0.6895,
+     0.8096
+    ]
+   }
+  },
+  "tests": {
+   "ready-made model against trained trees": {
+    "a": "chronos3-small/gate",
+    "b": "gbm/gate",
+    "diff": -1.493,
+    "low": -2.118,
+    "high": -0.928,
+    "percent": -10.23,
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   "ready-made model against LEAR": {
+    "a": "chronos3-small/gate",
+    "b": "lear/gate",
+    "diff": -5.267,
+    "low": -6.848,
+    "high": -3.898,
+    "percent": -28.66,
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   "trees against LEAR": {
+    "a": "gbm/gate",
+    "b": "lear/gate",
+    "diff": -3.773,
+    "low": -5.151,
+    "high": -2.536,
+    "percent": -20.53,
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   "inputs against none, ready-made model": {
+    "a": "chronos3-small/gate",
+    "b": "chronos3-small/none",
+    "diff": -6.787,
+    "low": -8.049,
+    "high": -5.649,
+    "percent": -34.11,
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   "new version against old": {
+    "a": "chronos3-small/gate",
+    "b": "chronos2/gate",
+    "diff": -1.03,
+    "low": -1.443,
+    "high": -0.685,
+    "percent": -7.28,
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   "average of two against trees": {
+    "a": "average-2/gate",
+    "b": "gbm/gate",
+    "diff": -1.472,
+    "low": -1.814,
+    "high": -1.145,
+    "percent": -10.08,
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   "average of three against LEAR": {
+    "a": "average-3/gate",
+    "b": "lear/gate",
+    "diff": -4.52,
+    "low": -5.666,
+    "high": -3.481,
+    "percent": -24.6,
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   "evening forecast, trees": {
+    "a": "gbm/evening",
+    "b": "gbm/gate",
+    "diff": 0.126,
+    "low": 0.003,
+    "high": 0.247,
+    "percent": 0.86,
+    "p": 0.04054,
+    "p_holm": 0.10155
+   },
+   "evening forecast, LEAR": {
+    "a": "lear/evening",
+    "b": "lear/gate",
+    "diff": 0.054,
+    "low": -0.014,
+    "high": 0.131,
+    "percent": 0.29,
+    "p": 0.13117,
+    "p_holm": 0.13117
+   },
+   "evening forecast, ready-made model": {
+    "a": "chronos3-small/evening",
+    "b": "chronos3-small/gate",
+    "diff": 0.117,
+    "low": 0.015,
+    "high": 0.222,
+    "percent": 0.89,
+    "p": 0.03385,
+    "p_holm": 0.10155
+   }
+  },
+  "hard": {
+   "negative prices": {
+    "share": 0.0315,
+    "chronos2/evening": 27.56,
+    "chronos2/evening_both": 26.02,
+    "chronos2/gate": 27.26,
+    "chronos2/none": 35.09,
+    "chronos3-mini/gate": 25.47,
+    "chronos3-mini/none": 35.4,
+    "chronos3-small/evening": 24.92,
+    "chronos3-small/evening_both": 23.98,
+    "chronos3-small/gate": 24.51,
+    "chronos3-small/none": 34.67,
+    "gbm@alarm/gate": 31.43,
+    "gbm@monthly/gate": 25.95,
+    "gbm@never/gate": 22.82,
+    "gbm@weekly/gate": 26.19,
+    "gbm/evening": 26.06,
+    "gbm/evening_both": 24.67,
+    "gbm/gate": 25.48,
+    "gbm/prices": 41.33,
+    "lear/evening": 27.4,
+    "lear/evening_both": 27.42,
+    "lear/gate": 27.63,
+    "lear/prices": 40.05,
+    "naive/none": 58.76,
+    "average-2/gate": 23.04,
+    "average-2/evening": 23.61,
+    "average-3/gate": 22.9,
+    "average-3/evening": 23.07,
+    "average-local/gate": 24.49,
+    "average-local/evening": 24.58
+   },
+   "price spikes (above twice the usual high)": {
+    "share": 0.0027,
+    "chronos2/evening": 227.29,
+    "chronos2/evening_both": 225.35,
+    "chronos2/gate": 228.01,
+    "chronos2/none": 217.07,
+    "chronos3-mini/gate": 238.82,
+    "chronos3-mini/none": 269.5,
+    "chronos3-small/evening": 216.6,
+    "chronos3-small/evening_both": 218.98,
+    "chronos3-small/gate": 212.71,
+    "chronos3-small/none": 256.96,
+    "gbm@alarm/gate": 273.86,
+    "gbm@monthly/gate": 279.9,
+    "gbm@never/gate": 301.19,
+    "gbm@weekly/gate": 271.93,
+    "gbm/evening": 267.86,
+    "gbm/evening_both": 267.1,
+    "gbm/gate": 267.48,
+    "gbm/prices": 279.95,
+    "lear/evening": 210.65,
+    "lear/evening_both": 216.06,
+    "lear/gate": 209.93,
+    "lear/prices": 274.81,
+    "naive/none": 260.03,
+    "average-2/gate": 240.1,
+    "average-2/evening": 242.23,
+    "average-3/gate": 230.04,
+    "average-3/evening": 231.71,
+    "average-local/gate": 238.71,
+    "average-local/evening": 239.26
+   },
+   "public holidays": {
+    "share": 0.0354,
+    "chronos2/evening": 19.98,
+    "chronos2/evening_both": 19.34,
+    "chronos2/gate": 19.38,
+    "chronos2/none": 26.58,
+    "chronos3-mini/gate": 19.14,
+    "chronos3-mini/none": 26.05,
+    "chronos3-small/evening": 19.25,
+    "chronos3-small/evening_both": 18.65,
+    "chronos3-small/gate": 19.07,
+    "chronos3-small/none": 25.78,
+    "gbm@alarm/gate": 26.88,
+    "gbm@monthly/gate": 24.47,
+    "gbm@never/gate": 45.42,
+    "gbm@weekly/gate": 22.27,
+    "gbm/evening": 20.62,
+    "gbm/evening_both": 20.13,
+    "gbm/gate": 20.29,
+    "gbm/prices": 26.3,
+    "lear/evening": 23.88,
+    "lear/evening_both": 23.72,
+    "lear/gate": 23.89,
+    "lear/prices": 34.63,
+    "naive/none": 54.87,
+    "average-2/gate": 18.94,
+    "average-2/evening": 19.21,
+    "average-3/gate": 18.99,
+    "average-3/evening": 19.16,
+    "average-local/gate": 20.08,
+    "average-local/evening": 20.18
+   },
+   "weekends": {
+    "share": 0.2886,
+    "chronos2/evening": 13.14,
+    "chronos2/evening_both": 12.44,
+    "chronos2/gate": 13.11,
+    "chronos2/none": 18.31,
+    "chronos3-mini/gate": 12.24,
+    "chronos3-mini/none": 18.57,
+    "chronos3-small/evening": 12.01,
+    "chronos3-small/evening_both": 11.24,
+    "chronos3-small/gate": 11.92,
+    "chronos3-small/none": 18.28,
+    "gbm@alarm/gate": 15.88,
+    "gbm@monthly/gate": 15.79,
+    "gbm@never/gate": 30.41,
+    "gbm@weekly/gate": 14.88,
+    "gbm/evening": 13.24,
+    "gbm/evening_both": 12.44,
+    "gbm/gate": 12.97,
+    "gbm/prices": 22.1,
+    "lear/evening": 18.29,
+    "lear/evening_both": 17.89,
+    "lear/gate": 18.32,
+    "lear/prices": 23.59,
+    "naive/none": 38.16,
+    "average-2/gate": 11.64,
+    "average-2/evening": 11.84,
+    "average-3/gate": 12.78,
+    "average-3/evening": 12.89,
+    "average-local/gate": 14.22,
+    "average-local/evening": 14.33
+   },
+   "dark and still days (top 10% residual load)": {
+    "share": 0.1013,
+    "chronos2/evening": 11.8,
+    "chronos2/evening_both": 11.28,
+    "chronos2/gate": 11.62,
+    "chronos2/none": 17.16,
+    "chronos3-mini/gate": 11.8,
+    "chronos3-mini/none": 17.66,
+    "chronos3-small/evening": 11.59,
+    "chronos3-small/evening_both": 11.15,
+    "chronos3-small/gate": 11.46,
+    "chronos3-small/none": 17.38,
+    "gbm@alarm/gate": 17.9,
+    "gbm@monthly/gate": 17.09,
+    "gbm@never/gate": 40.13,
+    "gbm@weekly/gate": 14.42,
+    "gbm/evening": 12.77,
+    "gbm/evening_both": 12.69,
+    "gbm/gate": 12.86,
+    "gbm/prices": 21.48,
+    "lear/evening": 15.6,
+    "lear/evening_both": 15.23,
+    "lear/gate": 15.45,
+    "lear/prices": 21.95,
+    "naive/none": 32.96,
+    "average-2/gate": 11.74,
+    "average-2/evening": 11.8,
+    "average-3/gate": 11.71,
+    "average-3/evening": 11.91,
+    "average-local/gate": 12.77,
+    "average-local/evening": 12.95
+   },
+   "all hours": {
+    "share": 1.0,
+    "chronos2/evening": 14.23,
+    "chronos2/evening_both": 13.81,
+    "chronos2/gate": 14.14,
+    "chronos2/none": 20.52,
+    "chronos3-mini/gate": 13.34,
+    "chronos3-mini/none": 20.23,
+    "chronos3-small/evening": 13.23,
+    "chronos3-small/evening_both": 12.9,
+    "chronos3-small/gate": 13.11,
+    "chronos3-small/none": 19.9,
+    "gbm@alarm/gate": 17.6,
+    "gbm@monthly/gate": 17.65,
+    "gbm@never/gate": 37.32,
+    "gbm@weekly/gate": 15.97,
+    "gbm/evening": 14.73,
+    "gbm/evening_both": 14.29,
+    "gbm/gate": 14.6,
+    "gbm/prices": 23.38,
+    "lear/evening": 18.43,
+    "lear/evening_both": 18.19,
+    "lear/gate": 18.38,
+    "lear/prices": 23.43,
+    "naive/none": 38.98,
+    "average-2/gate": 13.13,
+    "average-2/evening": 13.28,
+    "average-3/gate": 13.86,
+    "average-3/evening": 13.97,
+    "average-local/gate": 15.13,
+    "average-local/evening": 15.22
+   }
+  },
+  "battery": {
+   "perfect_eur_per_day": 225.92,
+   "share_of_perfect": {
+    "chronos2/evening": 0.9528,
+    "chronos2/evening_both": 0.9565,
+    "chronos2/gate": 0.9546,
+    "chronos2/none": 0.9356,
+    "chronos3-mini/gate": 0.9563,
+    "chronos3-mini/none": 0.9383,
+    "chronos3-small/evening": 0.9576,
+    "chronos3-small/evening_both": 0.9612,
+    "chronos3-small/gate": 0.9595,
+    "chronos3-small/none": 0.94,
+    "gbm@alarm/gate": 0.9303,
+    "gbm@monthly/gate": 0.9249,
+    "gbm@never/gate": 0.9375,
+    "gbm@weekly/gate": 0.9316,
+    "gbm/evening": 0.9331,
+    "gbm/evening_both": 0.947,
+    "gbm/gate": 0.9387,
+    "gbm/prices": 0.8932,
+    "lear/evening": 0.9468,
+    "lear/evening_both": 0.9487,
+    "lear/gate": 0.9457,
+    "lear/prices": 0.9206,
+    "naive/none": 0.8538,
+    "average-2/gate": 0.9603,
+    "average-2/evening": 0.9592,
+    "average-3/gate": 0.9618,
+    "average-3/evening": 0.9582,
+    "average-local/gate": 0.958,
+    "average-local/evening": 0.9567
+   }
+  },
+  "months": {
+   "2025-11": {
+    "mean_price": 86.2,
+    "last_week_mae": 25.347,
+    "lear/gate": {
+     "mae": 9.704,
+     "rmae": 0.3828,
+     "coverage": 0.8153,
+     "coverage_fixed": 0.8333
+    },
+    "gbm/gate": {
+     "mae": 10.124,
+     "rmae": 0.3994,
+     "coverage": 0.5847,
+     "coverage_fixed": 0.7667
+    },
+    "chronos3-small/gate": {
+     "mae": 9.271,
+     "rmae": 0.3658,
+     "coverage": 0.8111,
+     "coverage_fixed": 0.8028
+    },
+    "average-3/gate": {
+     "mae": 8.836,
+     "rmae": 0.3486,
+     "coverage": 0.8194,
+     "coverage_fixed": 0.8056
+    },
+    "psi": {
+     "price": 0.953,
+     "residual load": 0.248
+    }
+   },
+   "2025-12": {
+    "mean_price": 85.4,
+    "last_week_mae": 20.609,
+    "lear/gate": {
+     "mae": 9.972,
+     "rmae": 0.4839,
+     "coverage": 0.7419,
+     "coverage_fixed": 0.7823
+    },
+    "gbm/gate": {
+     "mae": 6.823,
+     "rmae": 0.3311,
+     "coverage": 0.586,
+     "coverage_fixed": 0.8414
+    },
+    "chronos3-small/gate": {
+     "mae": 6.011,
+     "rmae": 0.2917,
+     "coverage": 0.8145,
+     "coverage_fixed": 0.8065
+    },
+    "average-3/gate": {
+     "mae": 6.693,
+     "rmae": 0.3248,
+     "coverage": 0.8051,
+     "coverage_fixed": 0.7903
+    },
+    "psi": {
+     "price": 1.136,
+     "residual load": 0.134
+    }
+   },
+   "2026-01": {
+    "mean_price": 108.5,
+    "last_week_mae": 21.375,
+    "lear/gate": {
+     "mae": 9.681,
+     "rmae": 0.4529,
+     "coverage": 0.7823,
+     "coverage_fixed": 0.8333
+    },
+    "gbm/gate": {
+     "mae": 10.858,
+     "rmae": 0.508,
+     "coverage": 0.5591,
+     "coverage_fixed": 0.8118
+    },
+    "chronos3-small/gate": {
+     "mae": 9.039,
+     "rmae": 0.4229,
+     "coverage": 0.7782,
+     "coverage_fixed": 0.8024
+    },
+    "average-3/gate": {
+     "mae": 9.138,
+     "rmae": 0.4275,
+     "coverage": 0.7849,
+     "coverage_fixed": 0.828
+    },
+    "psi": {
+     "price": 1.232,
+     "residual load": 0.559
+    }
+   },
+   "2026-02": {
+    "mean_price": 85.1,
+    "last_week_mae": 19.084,
+    "lear/gate": {
+     "mae": 8.302,
+     "rmae": 0.435,
+     "coverage": 0.7753,
+     "coverage_fixed": 0.8095
+    },
+    "gbm/gate": {
+     "mae": 7.668,
+     "rmae": 0.4018,
+     "coverage": 0.5074,
+     "coverage_fixed": 0.8393
+    },
+    "chronos3-small/gate": {
+     "mae": 6.2,
+     "rmae": 0.3249,
+     "coverage": 0.8199,
+     "coverage_fixed": 0.8393
+    },
+    "average-3/gate": {
+     "mae": 6.78,
+     "rmae": 0.3553,
+     "coverage": 0.7679,
+     "coverage_fixed": 0.811
+    },
+    "psi": {
+     "price": 0.905,
+     "residual load": 0.858
+    }
+   },
+   "2026-03": {
+    "mean_price": 92.6,
+    "last_week_mae": 41.037,
+    "lear/gate": {
+     "mae": 15.337,
+     "rmae": 0.3737,
+     "coverage": 0.5659,
+     "coverage_fixed": 0.6532
+    },
+    "gbm/gate": {
+     "mae": 13.269,
+     "rmae": 0.3233,
+     "coverage": 0.5349,
+     "coverage_fixed": 0.7379
+    },
+    "chronos3-small/gate": {
+     "mae": 12.625,
+     "rmae": 0.3077,
+     "coverage": 0.7151,
+     "coverage_fixed": 0.7648
+    },
+    "average-3/gate": {
+     "mae": 12.869,
+     "rmae": 0.3136,
+     "coverage": 0.6452,
+     "coverage_fixed": 0.7151
+    },
+    "psi": {
+     "price": 0.163,
+     "residual load": 0.048
+    }
+   },
+   "2026-04": {
+    "mean_price": 78.9,
+    "last_week_mae": 44.418,
+    "lear/gate": {
+     "mae": 17.547,
+     "rmae": 0.395,
+     "coverage": 0.7389,
+     "coverage_fixed": 0.8403
+    },
+    "gbm/gate": {
+     "mae": 15.216,
+     "rmae": 0.3426,
+     "coverage": 0.5694,
+     "coverage_fixed": 0.8042
+    },
+    "chronos3-small/gate": {
+     "mae": 14.455,
+     "rmae": 0.3254,
+     "coverage": 0.7722,
+     "coverage_fixed": 0.8264
+    },
+    "average-3/gate": {
+     "mae": 14.561,
+     "rmae": 0.3278,
+     "coverage": 0.7569,
+     "coverage_fixed": 0.8292
+    },
+    "psi": {
+     "price": 0.188,
+     "residual load": 0.127
+    }
+   },
+   "2026-05": {
+    "mean_price": 91.8,
+    "last_week_mae": 35.218,
+    "lear/gate": {
+     "mae": 14.152,
+     "rmae": 0.4018,
+     "coverage": 0.8132,
+     "coverage_fixed": 0.8844
+    },
+    "gbm/gate": {
+     "mae": 12.745,
+     "rmae": 0.3619,
+     "coverage": 0.6102,
+     "coverage_fixed": 0.8616
+    },
+    "chronos3-small/gate": {
+     "mae": 11.882,
+     "rmae": 0.3374,
+     "coverage": 0.8642,
+     "coverage_fixed": 0.8817
+    },
+    "average-3/gate": {
+     "mae": 11.486,
+     "rmae": 0.3261,
+     "coverage": 0.8414,
+     "coverage_fixed": 0.8938
+    },
+    "psi": {
+     "price": 0.446,
+     "residual load": 0.749
+    }
+   },
+   "2026-06": {
+    "mean_price": 112.1,
+    "last_week_mae": 42.495,
+    "lear/gate": {
+     "mae": 23.931,
+     "rmae": 0.5631,
+     "coverage": 0.6264,
+     "coverage_fixed": 0.6958
+    },
+    "gbm/gate": {
+     "mae": 23.307,
+     "rmae": 0.5485,
+     "coverage": 0.575,
+     "coverage_fixed": 0.7681
+    },
+    "chronos3-small/gate": {
+     "mae": 21.208,
+     "rmae": 0.4991,
+     "coverage": 0.7278,
+     "coverage_fixed": 0.7472
+    },
+    "average-3/gate": {
+     "mae": 21.487,
+     "rmae": 0.5056,
+     "coverage": 0.7069,
+     "coverage_fixed": 0.7389
+    },
+    "psi": {
+     "price": 0.42,
+     "residual load": 0.554
+    }
+   },
+   "2026-07": {
+    "mean_price": 109.2,
+    "last_week_mae": 34.885,
+    "lear/gate": {
+     "mae": 19.321,
+     "rmae": 0.5539,
+     "coverage": 0.6841,
+     "coverage_fixed": 0.8132
+    },
+    "gbm/gate": {
+     "mae": 14.439,
+     "rmae": 0.4139,
+     "coverage": 0.6398,
+     "coverage_fixed": 0.8145
+    },
+    "chronos3-small/gate": {
+     "mae": 14.779,
+     "rmae": 0.4237,
+     "coverage": 0.7796,
+     "coverage_fixed": 0.8333
+    },
+    "average-3/gate": {
+     "mae": 14.98,
+     "rmae": 0.4294,
+     "coverage": 0.7527,
+     "coverage_fixed": 0.8132
+    },
+    "psi": {
+     "price": 1.097,
+     "residual load": 0.526
+    }
+   },
+   "2026-08": {
+    "mean_price": 129.3,
+    "last_week_mae": 30.272,
+    "lear/gate": {
+     "mae": 20.878,
+     "rmae": 0.6897,
+     "coverage": 0.6223,
+     "coverage_fixed": 0.7876
+    },
+    "gbm/gate": {
+     "mae": 14.982,
+     "rmae": 0.4949,
+     "coverage": 0.5968,
+     "coverage_fixed": 0.8159
+    },
+    "chronos3-small/gate": {
+     "mae": 11.496,
+     "rmae": 0.3797,
+     "coverage": 0.8414,
+     "coverage_fixed": 0.8696
+    },
+    "average-3/gate": {
+     "mae": 13.99,
+     "rmae": 0.4622,
+     "coverage": 0.7621,
+     "coverage_fixed": 0.8427
+    },
+    "psi": {
+     "price": 1.81,
+     "residual load": 0.432
+    }
+   },
+   "2026-09": {
+    "mean_price": 156.4,
+    "last_week_mae": 51.056,
+    "lear/gate": {
+     "mae": 29.004,
+     "rmae": 0.5681,
+     "coverage": 0.5111,
+     "coverage_fixed": 0.6861
+    },
+    "gbm/gate": {
+     "mae": 21.428,
+     "rmae": 0.4197,
+     "coverage": 0.6181,
+     "coverage_fixed": 0.8069
+    },
+    "chronos3-small/gate": {
+     "mae": 17.906,
+     "rmae": 0.3507,
+     "coverage": 0.7653,
+     "coverage_fixed": 0.7708
+    },
+    "average-3/gate": {
+     "mae": 20.022,
+     "rmae": 0.3922,
+     "coverage": 0.7056,
+     "coverage_fixed": 0.7625
+    },
+    "psi": {
+     "price": 2.081,
+     "residual load": 0.205
+    }
+   },
+   "2026-10": {
+    "mean_price": 174.4,
+    "last_week_mae": 71.022,
+    "lear/gate": {
+     "mae": 31.337,
+     "rmae": 0.4412,
+     "coverage": 0.6102,
+     "coverage_fixed": 0.8038
+    },
+    "gbm/gate": {
+     "mae": 19.459,
+     "rmae": 0.274,
+     "coverage": 0.5914,
+     "coverage_fixed": 0.8078
+    },
+    "chronos3-small/gate": {
+     "mae": 16.37,
+     "rmae": 0.2305,
+     "coverage": 0.7863,
+     "coverage_fixed": 0.8347
+    },
+    "average-3/gate": {
+     "mae": 20.243,
+     "rmae": 0.285,
+     "coverage": 0.7097,
+     "coverage_fixed": 0.7944
+    },
+    "psi": {
+     "price": 2.153,
+     "residual load": 0.045
+    }
+   },
+   "2026-11": {
+    "mean_price": 232.9,
+    "last_week_mae": 69.242,
+    "lear/gate": {
+     "mae": 29.335,
+     "rmae": 0.4237,
+     "coverage": 0.7208,
+     "coverage_fixed": 0.8667
+    },
+    "gbm/gate": {
+     "mae": 19.396,
+     "rmae": 0.2801,
+     "coverage": 0.6389,
+     "coverage_fixed": 0.8097
+    },
+    "chronos3-small/gate": {
+     "mae": 19.057,
+     "rmae": 0.2752,
+     "coverage": 0.7167,
+     "coverage_fixed": 0.7667
+    },
+    "average-3/gate": {
+     "mae": 18.84,
+     "rmae": 0.2721,
+     "coverage": 0.8069,
+     "coverage_fixed": 0.8597
+    },
+    "psi": {
+     "price": 5.322,
+     "residual load": 0.765
+    }
+   }
+  }
+ }
+}

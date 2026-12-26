@@ -45,7 +45,13 @@ def results() -> dict:
     r = {p.stem: json.loads(p.read_text()) for p in RESULTS.glob("*.json")}
     r["trials"] = len(json.loads((RESULTS / "tuning" / "gbm.json").read_text()))
     r["controls"] = {p.stem: json.loads(p.read_text()) for p in (RESULTS / "controls").glob("*.json")}
+    r["ahead"] = {m: months_ahead(r["test"][m]["months"]) for m in ("de", "be")}
     return r
+
+
+def months_ahead(months: dict) -> int:
+    """In how many months the ready-made model has a smaller error than the trees."""
+    return sum(v["chronos3-small/gate"]["mae"] < v["gbm/gate"]["mae"] for v in months.values())
 
 
 def grid(head: list[str], rows: list[list[str]]) -> str:
@@ -127,7 +133,7 @@ def table_evening(r: dict) -> str:
     for market, info, label in (
         ("be", "evening", "Belgium, the 18:00 Belgian forecast instead of the 11:00 one"),
         ("be", "evening_both", "Belgium, the 18:00 forecasts of both countries"),
-        ("de", "evening", "Germany, the 18:00 forecast instead of our own"),
+        ("de", "evening", "Germany, the 18:00 forecast instead of my own"),
     ):
         m = r["test"][market]["models"]
         cells = [label]
@@ -224,6 +230,7 @@ def table_months(r: dict, market: str) -> str:
         rows.append(
             [
                 month,
+                f"{m['mean_price']:.0f}",
                 f"{m['last_week_mae']:.1f}",
                 f"{a['mae']:.1f}",
                 f"{a['rmae']:.2f}",
@@ -233,6 +240,7 @@ def table_months(r: dict, market: str) -> str:
         )
     head = [
         "Month",
+        "Mean price",
         "Last week's price",
         "Mean of three",
         "Ratio",

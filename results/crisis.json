@@ -1,0 +1,202 @@
+{
+ "de": {
+  "days": 365,
+  "mean_price": 235.46,
+  "models": {
+   "chronos2/none": {
+    "mae": 38.2666,
+    "rmae": 0.4394,
+    "crps": 30.2268,
+    "coverage": 0.7348,
+    "width": 111.2774,
+    "calibration_error": 0.0303,
+    "crps_fixed": 30.2307,
+    "coverage_fixed": 0.8249,
+    "width_fixed": 134.1997,
+    "reliability": [
+     0.1104,
+     0.2033,
+     0.2905,
+     0.3771,
+     0.4693,
+     0.56,
+     0.6529,
+     0.7461,
+     0.8452
+    ]
+   },
+   "chronos3-small/none": {
+    "mae": 36.5526,
+    "rmae": 0.4197,
+    "crps": 28.9122,
+    "coverage": 0.7953,
+    "width": 122.0928,
+    "calibration_error": 0.0033,
+    "crps_fixed": 28.9457,
+    "coverage_fixed": 0.8215,
+    "width_fixed": 127.647,
+    "reliability": [
+     0.1062,
+     0.2056,
+     0.3072,
+     0.4016,
+     0.497,
+     0.6008,
+     0.703,
+     0.7987,
+     0.9015
+    ]
+   },
+   "chronos3-small/prices": {
+    "mae": 36.0906,
+    "rmae": 0.4144,
+    "crps": 28.4036,
+    "coverage": 0.7662,
+    "width": 111.2208,
+    "calibration_error": 0.0119,
+    "crps_fixed": 28.4438,
+    "coverage_fixed": 0.8267,
+    "width_fixed": 124.9814,
+    "reliability": [
+     0.1152,
+     0.2174,
+     0.3139,
+     0.4015,
+     0.4943,
+     0.5897,
+     0.6918,
+     0.7832,
+     0.8814
+    ]
+   },
+   "gbm/prices": {
+    "mae": 44.5756,
+    "rmae": 0.5118,
+    "crps": 37.2162,
+    "coverage": 0.4866,
+    "width": 74.8364,
+    "calibration_error": 0.1008,
+    "crps_fixed": 36.2462,
+    "coverage_fixed": 0.8244,
+    "width_fixed": 155.3759,
+    "reliability": [
+     0.2478,
+     0.3293,
+     0.3863,
+     0.4369,
+     0.4882,
+     0.5354,
+     0.5872,
+     0.6479,
+     0.7344
+    ]
+   },
+   "lear/prices": {
+    "mae": 46.4649,
+    "rmae": 0.5335,
+    "crps": 37.2198,
+    "coverage": 0.7194,
+    "width": 132.1009,
+    "calibration_error": 0.1255,
+    "crps_fixed": 37.2353,
+    "coverage_fixed": 0.7937,
+    "width_fixed": 166.4726,
+    "reliability": [
+     0.0626,
+     0.1169,
+     0.1848,
+     0.259,
+     0.346,
+     0.437,
+     0.5358,
+     0.6467,
+     0.782
+    ]
+   },
+   "naive/none": {
+    "mae": 87.0928,
+    "rmae": 1.0,
+    "crps": 69.7996,
+    "coverage": 0.7605,
+    "width": 271.6902,
+    "calibration_error": 0.0215,
+    "crps_fixed": 70.2284,
+    "coverage_fixed": 0.7849,
+    "width_fixed": 314.6387,
+    "reliability": [
+     0.103,
+     0.1933,
+     0.287,
+     0.3816,
+     0.4837,
+     0.5763,
+     0.6645,
+     0.7596,
+     0.8635
+    ]
+   }
+  },
+  "tests": {},
+  "hard": {
+   "negative prices": {
+    "share": 0.0079,
+    "chronos2/none": 39.96,
+    "chronos3-small/none": 43.67,
+    "chronos3-small/prices": 39.88,
+    "gbm/prices": 46.21,
+    "lear/prices": 49.04,
+    "naive/none": 105.41
+   },
+   "price spikes (above twice the usual high)": {
+    "share": 0.0001,
+    "chronos2/none": 194.58,
+    "chronos3-small/none": 192.14,
+    "chronos3-small/prices": 201.75,
+    "gbm/prices": 253.91,
+    "lear/prices": 218.3,
+    "naive/none": 287.88
+   },
+   "public holidays": {
+    "share": 0.0247,
+    "chronos2/none": 50.67,
+    "chronos3-small/none": 52.95,
+    "chronos3-small/prices": 37.52,
+    "gbm/prices": 44.27,
+    "lear/prices": 45.74,
+    "naive/none": 105.55
+   },
+   "weekends": {
+    "share": 0.2877,
+    "chronos2/none": 38.51,
+    "chronos3-small/none": 36.11,
+    "chronos3-small/prices": 36.45,
+    "gbm/prices": 46.63,
+    "lear/prices": 46.72,
+    "naive/none": 91.66
+   },
+   "dark and still days (top 10% residual load)": {
+    "share": 0.0
+   },
+   "all hours": {
+    "share": 1.0,
+    "chronos2/none": 38.27,
+    "chronos3-small/none": 36.55,
+    "chronos3-small/prices": 36.09,
+    "gbm/prices": 44.58,
+    "lear/prices": 46.46,
+    "naive/none": 87.09
+   }
+  },
+  "battery": {
+   "perfect_eur_per_day": 283.12,
+   "share_of_perfect": {
+    "chronos2/none": 0.8595,
+    "chronos3-small/none": 0.8706,
+    "chronos3-small/prices": 0.8761,
+    "gbm/prices": 0.8272,
+    "lear/prices": 0.8514,
+    "naive/none": 0.7541
+   }
+  }
+ }
+}

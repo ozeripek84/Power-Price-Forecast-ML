@@ -742,6 +742,7 @@
   },
   "months": {
    "2025-03": {
+    "mean_price": 94.6,
     "last_week_mae": 35.685,
     "lear/gate": {
      "mae": 14.522,
@@ -773,6 +774,7 @@
     }
    },
    "2025-04": {
+    "mean_price": 77.9,
     "last_week_mae": 26.404,
     "lear/gate": {
      "mae": 11.58,
@@ -804,6 +806,7 @@
     }
    },
    "2025-05": {
+    "mean_price": 67.3,
     "last_week_mae": 27.857,
     "lear/gate": {
      "mae": 14.74,
@@ -835,6 +838,7 @@
     }
    },
    "2025-06": {
+    "mean_price": 64.0,
     "last_week_mae": 27.994,
     "lear/gate": {
      "mae": 13.715,
@@ -866,6 +870,7 @@
     }
    },
    "2025-07": {
+    "mean_price": 87.8,
     "last_week_mae": 18.842,
     "lear/gate": {
      "mae": 12.277,
@@ -897,6 +902,7 @@
     }
    },
    "2025-08": {
+    "mean_price": 77.0,
     "last_week_mae": 20.055,
     "lear/gate": {
      "mae": 11.711,
@@ -928,6 +934,7 @@
     }
    },
    "2025-09": {
+    "mean_price": 83.5,
     "last_week_mae": 41.104,
     "lear/gate": {
      "mae": 15.411,
@@ -959,6 +966,7 @@
     }
    },
    "2025-10": {
+    "mean_price": 84.5,
     "last_week_mae": 43.426,
     "lear/gate": {
      "mae": 14.565,
@@ -1850,6 +1858,7 @@
   },
   "months": {
    "2025-03": {
+    "mean_price": 91.1,
     "last_week_mae": 29.797,
     "lear/gate": {
      "mae": 12.904,
@@ -1881,6 +1890,7 @@
     }
    },
    "2025-04": {
+    "mean_price": 73.4,
     "last_week_mae": 25.59,
     "lear/gate": {
      "mae": 12.232,
@@ -1912,6 +1922,7 @@
     }
    },
    "2025-05": {
+    "mean_price": 61.1,
     "last_week_mae": 29.509,
     "lear/gate": {
      "mae": 17.018,
@@ -1943,6 +1954,7 @@
     }
    },
    "2025-06": {
+    "mean_price": 65.3,
     "last_week_mae": 25.305,
     "lear/gate": {
      "mae": 13.589,
@@ -1974,6 +1986,7 @@
     }
    },
    "2025-07": {
+    "mean_price": 83.1,
     "last_week_mae": 21.197,
     "lear/gate": {
      "mae": 14.593,
@@ -2005,6 +2018,7 @@
     }
    },
    "2025-08": {
+    "mean_price": 69.0,
     "last_week_mae": 21.947,
     "lear/gate": {
      "mae": 11.338,
@@ -2036,6 +2050,7 @@
     }
    },
    "2025-09": {
+    "mean_price": 63.6,
     "last_week_mae": 35.845,
     "lear/gate": {
      "mae": 12.986,
@@ -2067,6 +2082,7 @@
     }
    },
    "2025-10": {
+    "mean_price": 75.2,
     "last_week_mae": 34.981,
     "lear/gate": {
      "mae": 11.256,

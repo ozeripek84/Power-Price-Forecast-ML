@@ -100,7 +100,7 @@ def drift(tables, market: str, period: str, qs: dict, fixed: dict, y, last_week,
     for month, at in pd.Series(np.arange(len(days)), index=days.to_period("M")).groupby(level=0):
         i = at.to_numpy()
         base = float(np.abs(y[i] - last_week[i]).mean())
-        row = {"last_week_mae": round(base, 3)}
+        row = {"mean_price": round(float(y[i].mean()), 1), "last_week_mae": round(base, 3)}
         for name in ("lear/gate", "gbm/gate", "chronos3-small/gate", "average-3/gate"):
             if name in qs:
                 row[name] = {

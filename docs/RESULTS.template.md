@@ -18,9 +18,7 @@ Built from `results/*.json` by `powerprice report`. Words and measures are expla
 
 {{table:months_de}}
 
-*"Ratio" is the error of the mean of three as a share of the error of last week's price. "Shift" is the population
-stability index against the days before the test; above 0.25 is usually called a clear shift. "In band" is after the
-correction.*
+*"Ratio" is the error of the mean of three as a share of the error of last week's price. "Shift" is the population stability index against the days before the test; above 0.25 is usually called a clear shift. "In band" is after the correction.*
 
 ## Month by month, Belgium
 
@@ -28,7 +26,6 @@ correction.*
 
 ## The validation months
 
-March to October 2025. Every setting was chosen on these months, so the numbers flatter the trained models a little and
-are not a result.
+March to October 2025. Every setting was chosen on these months, so the numbers flatter the trained models a little and are not a result.
 
 {{table:validation}}

@@ -1,0 +1,231 @@
+{
+ "de": {
+  "chronos2/evening": {
+   "seconds": 180.8,
+   "days": 455,
+   "peak_mb": 1566
+  },
+  "chronos2/gate": {
+   "seconds": 179.4,
+   "days": 455,
+   "peak_mb": 1568
+  },
+  "chronos2/none": {
+   "seconds": 44.6,
+   "days": 455,
+   "peak_mb": 1544
+  },
+  "chronos3-mini/gate": {
+   "seconds": 697.6,
+   "days": 455,
+   "peak_mb": 2097
+  },
+  "chronos3-mini/none": {
+   "seconds": 109.4,
+   "days": 455,
+   "peak_mb": 1887
+  },
+  "chronos3-small/evening": {
+   "seconds": 2601.7,
+   "days": 455,
+   "peak_mb": 3054
+  },
+  "chronos3-small/gate": {
+   "seconds": 4192.3,
+   "days": 455,
+   "peak_mb": 3017
+  },
+  "chronos3-small/none": {
+   "seconds": 752.6,
+   "days": 455,
+   "peak_mb": 2752
+  },
+  "gbm@alarm/gate": {
+   "seconds": 162.2,
+   "days": 455,
+   "peak_mb": 392,
+   "fits": 30
+  },
+  "gbm@monthly/gate": {
+   "seconds": 89.4,
+   "days": 455,
+   "peak_mb": 386,
+   "fits": 17
+  },
+  "gbm@never/gate": {
+   "seconds": 7.9,
+   "days": 455,
+   "peak_mb": 386,
+   "fits": 1
+  },
+  "gbm@weekly/gate": {
+   "seconds": 342.3,
+   "days": 455,
+   "peak_mb": 401,
+   "fits": 65
+  },
+  "gbm/evening": {
+   "seconds": 2244.5,
+   "days": 455,
+   "peak_mb": 404,
+   "fits": 455
+  },
+  "gbm/gate": {
+   "seconds": 2236.0,
+   "days": 455,
+   "peak_mb": 418,
+   "fits": 455
+  },
+  "gbm/prices": {
+   "seconds": 1849.2,
+   "days": 455,
+   "peak_mb": 390,
+   "fits": 455
+  },
+  "lear/evening": {
+   "seconds": 903.0,
+   "days": 455,
+   "peak_mb": 388
+  },
+  "lear/gate": {
+   "seconds": 934.9,
+   "days": 455,
+   "peak_mb": 378
+  },
+  "lear/prices": {
+   "seconds": 414.3,
+   "days": 455,
+   "peak_mb": 361
+  },
+  "naive/none": {
+   "seconds": 0.1,
+   "days": 455,
+   "peak_mb": 328
+  }
+ },
+ "be": {
+  "chronos2/evening": {
+   "seconds": 344.1,
+   "days": 455,
+   "peak_mb": 1631
+  },
+  "chronos2/evening_both": {
+   "seconds": 337.6,
+   "days": 455,
+   "peak_mb": 1626
+  },
+  "chronos2/gate": {
+   "seconds": 317.6,
+   "days": 455,
+   "peak_mb": 1637
+  },
+  "chronos2/none": {
+   "seconds": 37.1,
+   "days": 455,
+   "peak_mb": 1496
+  },
+  "chronos3-mini/gate": {
+   "seconds": 1264.4,
+   "days": 455,
+   "peak_mb": 2371
+  },
+  "chronos3-mini/none": {
+   "seconds": 108.9,
+   "days": 455,
+   "peak_mb": 1872
+  },
+  "chronos3-small/evening": {
+   "seconds": 4678.8,
+   "days": 455,
+   "peak_mb": 3308
+  },
+  "chronos3-small/evening_both": {
+   "seconds": 8383.2,
+   "days": 455,
+   "peak_mb": 3283
+  },
+  "chronos3-small/gate": {
+   "seconds": 7548.2,
+   "days": 455,
+   "peak_mb": 3275
+  },
+  "chronos3-small/none": {
+   "seconds": 744.5,
+   "days": 455,
+   "peak_mb": 2709
+  },
+  "gbm@alarm/gate": {
+   "seconds": 207.2,
+   "days": 455,
+   "peak_mb": 413,
+   "fits": 31
+  },
+  "gbm@monthly/gate": {
+   "seconds": 113.7,
+   "days": 455,
+   "peak_mb": 399,
+   "fits": 17
+  },
+  "gbm@never/gate": {
+   "seconds": 8.3,
+   "days": 455,
+   "peak_mb": 394,
+   "fits": 1
+  },
+  "gbm@weekly/gate": {
+   "seconds": 431.8,
+   "days": 455,
+   "peak_mb": 415,
+   "fits": 65
+  },
+  "gbm/evening": {
+   "seconds": 3028.2,
+   "days": 455,
+   "peak_mb": 439,
+   "fits": 455
+  },
+  "gbm/evening_both": {
+   "seconds": 2998.3,
+   "days": 455,
+   "peak_mb": 424,
+   "fits": 455
+  },
+  "gbm/gate": {
+   "seconds": 2795.4,
+   "days": 455,
+   "peak_mb": 433,
+   "fits": 455
+  },
+  "gbm/prices": {
+   "seconds": 1898.0,
+   "days": 455,
+   "peak_mb": 389,
+   "fits": 455
+  },
+  "lear/evening": {
+   "seconds": 3931.0,
+   "days": 455,
+   "peak_mb": 396
+  },
+  "lear/evening_both": {
+   "seconds": 2890.5,
+   "days": 455,
+   "peak_mb": 412
+  },
+  "lear/gate": {
+   "seconds": 3953.8,
+   "days": 455,
+   "peak_mb": 410
+  },
+  "lear/prices": {
+   "seconds": 393.2,
+   "days": 455,
+   "peak_mb": 349
+  },
+  "naive/none": {
+   "seconds": 0.1,
+   "days": 455,
+   "peak_mb": 321
+  }
+ }
+}
